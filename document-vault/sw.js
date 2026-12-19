@@ -1,5 +1,5 @@
 /* Document Vault service worker — offline-first, auto-update */
-const CACHE = "document-vault-v1.1";
+const CACHE = "document-vault-v1.2";
 const SHELL = [
   "./",
   "./index.html",

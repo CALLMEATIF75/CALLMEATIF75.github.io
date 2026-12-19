@@ -184,7 +184,9 @@ input,select{font-family:inherit;font-size:16px}
     </div>
     <div class="chips" id="catChips"></div>
     <div class="storage" id="storageBox">Storage…<div class="bar"><i id="storageBar"></i></div></div>
-    <button class="btn drive" id="btnDrive" style="margin:12px 0 4px">☁️ Google Drive se Files Layen</button>
+    <button class="btn drive" id="btnConnectDrive" style="margin:12px 0 4px">🔗 Connect Google Drive</button>
+    <button class="btn" id="btnDrive" style="margin:4px 0">☁️ Drive / Files se chunen (backup)</button>
+    <div id="driveStatus" class="hint" style="text-align:center"></div>
     <div id="docList"></div>
     <div class="ver" id="homeVer"></div>
   </div>
@@ -271,13 +273,14 @@ input,select{font-family:inherit;font-size:16px}
 <div id="modalBack"><div class="modal" id="modalBox"></div></div>
 <div id="busy"><div class="spinner"></div><div id="busyText">Working…</div></div>
 <div id="toast"></div>
-<input type="file" id="fileImport" accept="application/pdf,image/*" multiple hidden>
+<input type="file" id="fileDrive" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="fileImport" accept="application/pdf,image/*,.pdf" multiple hidden>
 <input type="file" id="fileGallery" accept="image/*" hidden>
 <input type="file" id="fileCapture" accept="image/*" capture="environment" hidden>
 
 <script>
 "use strict";
-const APP_VERSION = "v1.1";
+const APP_VERSION = "v1.2";
 const DEFAULT_PIN_HASH = "7c63930f52cf6733e1451b922858fd9f352240870988ce7712e001a9daa77605";
 const CATEGORIES = ["Numberdari / Zameen","Abiana / Zarai Tax","ID Cards","Family","Death Certificates","Education","Bank / NOC","Bike","Solar","Cotton","Reports","Other"];
 const $ = s => document.querySelector(s);
@@ -424,16 +427,18 @@ function renderDocs(){
       box.innerHTML=`<div class="drivecard">
         <h3>☁️ Apni Google Drive se files layen</h3>
         <ol>
-          <li>Neeche wala neela button <b>“Google Drive se Files Layen”</b> dabayen.</li>
-          <li>Khulne wali list mein <b>Google Drive</b> choose karein — apna hi account hoga.</li>
-          <li><b>Important Documents</b> folder kholen aur tamam files select karein (file par dair tak dabane se kai files aik sath select hoti hain).</li>
+          <li>Neeche wala neela button <b>“Connect Google Drive”</b> dabayen aur apna Google account choose karein.</li>
+          <li>App khud <b>Important Documents</b> folder ki files le ayegi.</li>
+          <li>Agar connect na ho to backup button se Drive/Files se khud select kar sakte hain.</li>
           <li>Files is app mein aa jayengi, naam ke hisaab se categories khud lag jayengi, aur phir <b>offline bhi chalengi</b>.</li>
         </ol>
-        <button class="btn drive" id="btnDriveEmpty">☁️ Google Drive se Files Layen</button>
+        <button class="btn drive" id="btnConnectEmpty">🔗 Connect Google Drive</button>
+        <button class="btn" id="btnDriveEmpty" style="margin-top:8px">☁️ Drive / Files se chunen (backup)</button>
         <div class="privacy">🔒 <b>Leak nahi hoga:</b> har shakhs apni Google Drive jorta hai, files sirf usi ke phone par ati hain. Koi aur aap ki files nahi dekh sakta, aur kuch bhi internet par upload nahi hota.</div>
       </div>
       <div class="empty" style="padding-top:6px"><p>Ya neeche <b>Scan</b> se naya document scan karein.</p></div>`;
       const bd=$("#btnDriveEmpty"); if(bd) bd.onclick=openDrivePicker;
+      const bc=$("#btnConnectEmpty"); if(bc) bc.onclick=()=>{ if(driveToken) syncDriveFolder(); else connectDrive(); };
     }
     return;
   }
@@ -553,12 +558,108 @@ function guessCategory(name){
   if(/family|grandmother|grandfather/.test(n)) return "Family";
   return "Other";
 }
+
+/* ---------- Google Drive connect (asal OAuth) ----------
+   Client ID yahan lagega (ye secret nahi hota). Jab tak khaali hai,
+   Connect button setup ka message dega aur backup picker chalega. */
+const GOOGLE_CLIENT_ID = ""; // <-- OAuth Web Client ID yahan lagana hai
+const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.readonly";
+let driveToken = null, driveEmail = "";
+function loadGis(){
+  return new Promise((res,rej)=>{
+    if(window.google && google.accounts && google.accounts.oauth2) return res();
+    const sc=document.createElement("script");
+    sc.src="https://accounts.google.com/gsi/client"; sc.async=true;
+    sc.onload=()=>res(); sc.onerror=()=>rej(new Error("Google sign-in load nahi hua, internet check karein"));
+    document.head.appendChild(sc);
+  });
+}
+function driveStatus(msg){
+  const el=$("#driveStatus"); if(el) el.textContent=msg||"";
+}
+async function connectDrive(){
+  if(!GOOGLE_CLIENT_ID){
+    openModal(`<h2>Connect Google Drive</h2>
+      <p class="hint">Asal Drive connect tayyar hai, sirf aik cheez baqi hai: Google ka <b>Client ID</b> lagna hai. Ye setup aik dafa ka hai aur Kai kar dega — aap ko password kahin nahi dena.</p>
+      <p class="hint">Tab tak neeche walay backup button <b>“Drive / Files se chunen”</b> se files la sakte hain. Files sirf is phone par ati hain, leak nahi hoti.</p>
+      <div class="actions"><button class="btn primary" onclick="history.back()">Theek hai</button></div>`);
+    return;
+  }
+  try{
+    busy(true,"Google sign-in khul raha hai…");
+    await loadGis();
+    const client = google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE_CLIENT_ID, scope: DRIVE_SCOPE,
+      callback: async (resp)=>{
+        busy(false);
+        if(resp.error){ toast("Drive connect nahi hua: "+resp.error); return; }
+        driveToken = resp.access_token;
+        driveStatus("✓ Google Drive connected — files aa rahi hain…");
+        await syncDriveFolder();
+      }
+    });
+    client.requestAccessToken({prompt:"consent"});
+  }catch(err){ busy(false); toast(err.message||"Drive connect fail"); }
+}
+async function driveApi(url){
+  const r = await fetch(url,{headers:{Authorization:"Bearer "+driveToken}});
+  if(!r.ok) throw new Error("Drive error "+r.status);
+  return r;
+}
+async function syncDriveFolder(){
+  if(!driveToken) return connectDrive();
+  try{
+    busy(true,"Drive mein Important Documents folder dhoondh raha hoon…");
+    const q = encodeURIComponent("name='Important Documents' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+    const fj = await (await driveApi("https://www.googleapis.com/drive/v3/files?q="+q+"&fields=files(id,name)")).json();
+    if(!fj.files || !fj.files.length){ busy(false); toast("Drive mein Important Documents folder nahi mila"); return; }
+    const folderId = fj.files[0].id;
+    let files=[], pageToken="";
+    do{
+      const qq = encodeURIComponent("'"+folderId+"' in parents and trashed=false and mimeType='application/pdf'");
+      const url = "https://www.googleapis.com/drive/v3/files?q="+qq+"&pageSize=100&fields=nextPageToken,files(id,name,size,mimeType)"+(pageToken?"&pageToken="+pageToken:"");
+      const j = await (await driveApi(url)).json();
+      files = files.concat(j.files||[]); pageToken = j.nextPageToken||"";
+    }while(pageToken);
+    if(!files.length){ busy(false); toast("Folder mein PDF files nahi hain"); return; }
+    const existing = new Set(allDocs.map(d=>d.name.toLowerCase()+"|"+d.size));
+    let saved=0, dup=0;
+    for(let i=0;i<files.length;i++){
+      const f=files[i];
+      const cleanName=f.name.replace(/\.[^.]+$/,"");
+      if(existing.has(cleanName.toLowerCase()+"|"+Number(f.size||0))){ dup++; continue; }
+      busy(true,`Drive se file ${i+1} / ${files.length} — ${f.name} aa rahi hai…`);
+      const blob = await (await driveApi("https://www.googleapis.com/drive/v3/files/"+f.id+"?alt=media")).blob();
+      let pages=null,thumb=null;
+      try{ const info=await pdfInfo(blob); pages=info.pages; thumb=info.thumb; }catch(_){}
+      await dbPut({id:newId(),name:cleanName,cat:guessCategory(f.name),type:"pdf",
+        mime:"application/pdf",size:blob.size,pages,thumb,created:Date.now(),blob});
+      existing.add(cleanName.toLowerCase()+"|"+blob.size);
+      saved++;
+    }
+    busy(false);
+    activeCat="All"; $("#searchInput").value="";
+    await refreshHome();
+    driveStatus("✓ Google Drive connected — "+saved+" files aa gayin"+(dup?", "+dup+" pehle se theen":""));
+    toast("✓ Drive se "+saved+" files aa gayin — ab offline bhi chalengi");
+  }catch(err){ busy(false); toast("Drive sync fail: "+(err.message||err)); }
+}
+function disconnectDrive(){
+  if(driveToken && window.google && google.accounts && google.accounts.oauth2){
+    try{ google.accounts.oauth2.revoke(driveToken,()=>{}); }catch(_){}
+  }
+  driveToken=null; driveEmail="";
+  driveStatus("");
+  toast("Google Drive disconnect ho gaya — files phone par mehfooz hain");
+}
+
 function openDrivePicker(){
   importCat="auto";
   toast("Google Drive choose karein, phir Important Documents folder se files select karein");
-  $("#fileImport").click();
+  $("#fileDrive").click();
 }
 $("#btnDrive").onclick=openDrivePicker;
+$("#btnConnectDrive").onclick=()=>{ if(driveToken) syncDriveFolder(); else connectDrive(); };
 $("#btnImport").onclick=()=>{
   openModal(`<h2>Import Documents</h2><p class="hint">Google Drive, phone storage ya kahin se bhi PDF/photos chunen — aik sath kai files ho sakti hain. Files sirf is phone par save hongi, leak nahi hongi.</p>
     <div class="field"><label>Category</label><select id="impCat"><option value="auto" ${importCat==="auto"?"selected":""}>Auto — naam se khud lagegi</option>${CATEGORIES.map(c=>`<option ${c===importCat?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
@@ -566,7 +667,7 @@ $("#btnImport").onclick=()=>{
     <button class="btn primary" id="impGo">☁️ Google Drive / Files Chunen</button></div>`);
   $("#impGo").onclick=()=>{ importCat=$("#impCat").value; closeModal(); $("#fileImport").click(); };
 };
-$("#fileImport").addEventListener("change",async e=>{
+async function handleImportFiles(e){
   const files=[...e.target.files]; e.target.value="";
   if(!files.length) return;
   let saved=0, skipped=[], dup=0;
@@ -598,7 +699,9 @@ $("#fileImport").addEventListener("change",async e=>{
   toast(saved?`✓ ${saved} document${saved>1?"s":""} aa gaya — ab offline bhi chalega`:"Koi file save nahi hui");
   if(dup) setTimeout(()=>toast(dup+" file pehle se mojood thi, dobara nahi li"),700);
   if(skipped.length) setTimeout(()=>toast("Skip: "+skipped.join(", ")),1400);
-});
+}
+$("#fileImport").addEventListener("change",handleImportFiles);
+$("#fileDrive").addEventListener("change",handleImportFiles);
 
 /* ---------- Viewer ---------- */
 let currentDoc=null, currentPdf=null, viewerUrls=[];
@@ -746,11 +849,15 @@ $("#btnSettings").onclick=async()=>{
   openModal(`<h2>Settings</h2><p class="hint">Document Vault ${APP_VERSION}<br>${esc(storageLine)}</p>
     <div class="warnbox">⚠️ <b>Zaroori:</b> Sab documents sirf <b>is phone</b> par hain — koi cloud backup nahi. App delete karne ya phone badalne se pehle zaroori documents <b>Share / Download</b> karke kahin aur save kar len.</div>
     ${installPrompt?`<button class="menuitem" id="sInstall"><span class="ic">📲</span>Install app on phone</button>`:""}
+    <button class="menuitem" id="sDrive"><span class="ic">☁️</span>${driveToken?"Google Drive connected — dobara sync karein":"Connect Google Drive"}</button>
+    ${driveToken?`<button class="menuitem" id="sDriveOff"><span class="ic">🔌</span>Disconnect Google Drive</button>`:""}
     <button class="menuitem" id="sPin"><span class="ic">🔑</span>Change PIN</button>
     <button class="menuitem" id="sLock"><span class="ic">🔒</span>Lock now</button>`);
   const ins=$("#sInstall");
   if(ins) ins.onclick=async()=>{ closeModal(); installPrompt.prompt(); await installPrompt.userChoice; installPrompt=null; };
   $("#sLock").onclick=()=>{ closeModal(); lockApp(); };
+  $("#sDrive").onclick=()=>{ closeModal(); if(driveToken) syncDriveFolder(); else connectDrive(); };
+  const sdo=$("#sDriveOff"); if(sdo) sdo.onclick=()=>{ closeModal(); disconnectDrive(); };
   $("#sPin").onclick=()=>{
     openModal(`<h2>Change PIN</h2><p class="hint">Pehle purana PIN, phir naya PIN (4–8 digits).</p>
       <div class="field"><label>Current PIN</label><input id="pinOld" type="password" inputmode="numeric" maxlength="8"></div>
