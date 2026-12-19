@@ -4,9 +4,7 @@ const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./icon-maskable-512.png"
+  "./icon.svg"
 ];
 /* Scanner/PDF engines — pehli dafa internet se, phir cache se offline */
 const ENGINES = [
