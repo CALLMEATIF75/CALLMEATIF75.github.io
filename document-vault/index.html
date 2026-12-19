@@ -153,6 +153,105 @@ input,select{font-family:inherit;font-size:16px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ver{font-size:11px;opacity:.65;text-align:center;padding:14px;color:var(--muted)}
 .warnbox{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55;margin-bottom:14px}
+
+/* ===== v1.3 Professional design system (impeccable + Emil + taste) ===== */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);
+--bg:#eef1f6;--card:#ffffff;--text:#101c30;--muted:#64748f;--line:#e2e8f2;--radius:18px;
+--shadow-sm:0 1px 2px rgba(11,31,58,.05),0 4px 14px rgba(11,31,58,.05);
+--shadow-md:0 2px 6px rgba(11,31,58,.07),0 14px 34px rgba(11,31,58,.10)}
+@media (prefers-color-scheme:dark){
+:root{--bg:#0a1220;--card:#131f33;--text:#e8eef8;--muted:#93a5bf;--line:#22334f;
+--shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow-md:0 14px 34px rgba(0,0,0,.45)}
+.searchbar input,.searchbar select,.chip,.storage,.btn,.doc,.pagerow,.modal,.field input,.field select{background:var(--card);color:var(--text)}
+.btn{color:var(--text)} .chip{color:var(--muted)} .chip.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.drivecard{background:linear-gradient(160deg,#132a4a,#131f33);border-color:#274a7d}
+.drivecard h3{color:#fff} .drivecard ol{color:var(--text)}
+.drivecard .privacy{background:#0c2b21;border-color:#14532d;color:#a7f3d0}
+.bottombar{background:rgba(13,22,38,.92)}
+.modal h2,.field label{color:var(--text)}
+.doc .thumb{background:#1b2c47}
+}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;letter-spacing:-.01em}
+.topbar{background:linear-gradient(150deg,#081831 0%,#0e2a52 58%,#14407a 100%);padding:calc(14px + env(safe-area-inset-top)) 18px 16px;box-shadow:0 10px 30px rgba(8,24,49,.35)}
+.topbar .logo{width:44px;height:44px;border-radius:13px;font-size:22px;box-shadow:0 8px 20px rgba(249,115,22,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+.topbar h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.topbar .sub{font-size:12.5px;opacity:.8;margin-top:1px}
+.iconbtn{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.13);transition:transform .14s var(--ease-out),background .14s}
+.iconbtn:active{transform:scale(.92);background:rgba(255,255,255,.28)}
+.wrap{padding:18px 16px 118px;max-width:780px}
+.searchbar{gap:9px;margin-bottom:14px}
+.searchbar input{padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s}
+.searchbar input:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(249,115,22,.16)}
+.searchbar select{border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);font-weight:600;color:var(--muted)}
+.chips{gap:8px;padding:2px 2px 14px}
+.chip{padding:9px 15px;border:1.5px solid var(--line);font-weight:700;transition:transform .13s var(--ease-out),background .15s,color .15s}
+.chip:active{transform:scale(.95)}
+.chip.on{background:var(--navy);border-color:var(--navy)}
+.storage{border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow-sm);font-weight:600}
+.storage .bar{height:8px;margin-top:9px}
+.storage .bar i{transition:width .5s var(--ease-out)}
+/* Category cards */
+.secttl{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 12px}
+.secttl h2{font-size:16.5px;font-weight:800;margin:0;letter-spacing:-.01em}
+.secttl span{font-size:12.5px;color:var(--muted);font-weight:600}
+.catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+@media(min-width:560px){.catgrid{grid-template-columns:repeat(4,1fr)}}
+.catcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 12px 13px;text-align:left;box-shadow:var(--shadow-sm);transition:transform .15s var(--ease-out),box-shadow .15s;animation:rise .35s var(--ease-out) both}
+.catcard:active{transform:scale(.96)}
+.catcard .ic{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:10px}
+.catcard .nm{font-weight:800;font-size:13.5px;line-height:1.25;min-height:34px}
+.catcard .ct{font-size:12px;color:var(--muted);font-weight:600;margin-top:3px}
+.catcard.on{outline:2.5px solid var(--orange);outline-offset:-2.5px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* File rows */
+.doclist{display:flex;flex-direction:column;gap:10px}
+.doc{display:flex;align-items:center;gap:13px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px 13px;text-align:left;box-shadow:var(--shadow-sm);transition:transform .14s var(--ease-out),box-shadow .15s;animation:rise .3s var(--ease-out) both}
+.doc:active{transform:scale(.98)}
+.doc .thumb{width:52px;height:64px;flex:none;border-radius:11px;background:linear-gradient(160deg,#f3e8e2,#e8eef7);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.doc .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.doc .thumb .big{font-size:27px}
+.doc .badge{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);top:auto;background:rgba(11,31,58,.88);font-size:8.5px;padding:2px 6px}
+.doc .meta{flex:1;min-width:0;padding:0}
+.doc .name{font-weight:750;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.doc .info{font-size:12.5px;color:var(--muted);margin-top:5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.catchip{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;line-height:1}
+.doc .chev{color:var(--muted);font-size:20px;flex:none;opacity:.6}
+/* Drive card + buttons */
+.drivecard{border-radius:22px;padding:22px 20px;box-shadow:var(--shadow-md);margin:16px 0}
+.drivecard h3{font-size:20px;font-weight:850;letter-spacing:-.02em}
+.btn{border-radius:16px;padding:15px 10px;font-weight:800;transition:transform .13s var(--ease-out),box-shadow .15s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn.drive{font-size:16.5px;padding:17px 12px;border-radius:18px}
+.btn.primary{box-shadow:0 8px 22px rgba(249,115,22,.38)}
+.bottombar{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.bottombar .btn{padding:16px 8px;font-size:15.5px;border-radius:17px}
+/* Lock premium */
+#scr-lock{background:radial-gradient(130% 80% at 50% -10%,#1b4479 0%,#0b1f3a 55%,#060f20 100%)}
+.locklogo{width:92px;height:92px;border-radius:27px;font-size:46px;box-shadow:0 18px 44px rgba(249,115,22,.5),inset 0 1px 0 rgba(255,255,255,.45)}
+#scr-lock h1{font-size:29px;font-weight:850;letter-spacing:-.02em}
+.pindots i{transition:background .15s,border-color .15s,transform .15s var(--ease-out)}
+.pindots i.full{transform:scale(1.15)}
+.keypad{gap:16px}
+.keypad button{transition:transform .12s var(--ease-out),background .12s}
+.keypad button:active{transform:scale(.9)}
+/* Modal / toast / viewer polish */
+.modal{border-radius:26px 26px 0 0;animation:up .28s var(--ease-out)}
+@keyframes up{from{transform:translateY(56px);opacity:.5}to{transform:none;opacity:1}}
+#viewerBody{background:linear-gradient(180deg,#26344d,#1a2639)}
+#viewerBody .page{border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.toolbar{background:#081426}
+.toolbtn{border-radius:14px;padding:14px 6px;transition:transform .13s var(--ease-out)}
+.toolbtn:active{transform:scale(.96)}
+.shutter{transition:transform .12s var(--ease-out)}
+.camctl{transition:transform .13s var(--ease-out),background .13s}
+.camctl:active{transform:scale(.9)}
+#toast{transition:opacity .22s var(--ease-out),transform .22s var(--ease-out);box-shadow:0 14px 34px rgba(0,0,0,.35);font-weight:700}
+.pagerow{border-radius:17px;box-shadow:var(--shadow-sm)}
+.menuitem{transition:background .13s}
+.wrap>.btn{width:100%}
+.bottombar .btn{white-space:nowrap;font-size:14.5px}
+.topbar .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -161,7 +260,7 @@ input,select{font-family:inherit;font-size:16px}
 <section class="screen active" id="scr-lock">
   <div class="locklogo">🗄️</div>
   <h1>Document Vault</h1>
-  <p class="hint">Enter your PIN to open<br><span style="font-size:12.5px">Apna PIN code likhen</span></p>
+  <p class="hint">Apna PIN code likhen</p>
   <div class="pindots" id="pinDots"></div>
   <div class="pinmsg" id="pinMsg"></div>
   <div class="keypad" id="keypad"></div>
@@ -179,10 +278,11 @@ input,select{font-family:inherit;font-size:16px}
   </header>
   <div class="wrap">
     <div class="searchbar">
-      <input id="searchInput" type="search" placeholder="🔍 Search by name… naam likhen">
-      <select id="sortSel"><option value="new">Newest</option><option value="name">Name A–Z</option><option value="size">Largest</option></select>
+      <input id="searchInput" type="search" placeholder="🔍 File ka naam likhen…">
+      <select id="sortSel"><option value="new">Nayi pehle</option><option value="name">Naam A–Z</option><option value="size">Bari pehle</option></select>
     </div>
     <div class="chips" id="catChips"></div>
+    <div id="catSection"></div>
     <div class="storage" id="storageBox">Storage…<div class="bar"><i id="storageBar"></i></div></div>
     <button class="btn drive" id="btnConnectDrive" style="margin:12px 0 4px">🔗 Connect Google Drive</button>
     <button class="btn" id="btnDrive" style="margin:4px 0">☁️ Drive / Files se chunen (backup)</button>
@@ -191,9 +291,9 @@ input,select{font-family:inherit;font-size:16px}
     <div class="ver" id="homeVer"></div>
   </div>
   <div class="bottombar"><div class="inner">
-    <button class="btn primary" id="btnScan">📷 Scan</button>
-    <button class="btn" id="btnGalleryScan">🖼️ Gallery Scan</button>
-    <button class="btn navy" id="btnImport">📥 Import</button>
+    <button class="btn primary" id="btnScan">📷 Scan Karein</button>
+    <button class="btn" id="btnGalleryScan">🖼️ Gallery</button>
+    <button class="btn navy" id="btnImport">📥 File Layen</button>
   </div></div>
 </section>
 
@@ -207,7 +307,7 @@ input,select{font-family:inherit;font-size:16px}
   </header>
   <div id="viewerBody"></div>
   <div class="bottombar"><div class="inner">
-    <button class="btn primary" id="btnShare">↗ Share</button>
+    <button class="btn primary" id="btnShare">↗ Bhejen</button>
     <button class="btn" id="btnDownload">⬇ Download</button>
   </div></div>
 </section>
@@ -230,7 +330,7 @@ input,select{font-family:inherit;font-size:16px}
 
 <!-- CROP -->
 <section class="screen" id="scr-crop">
-  <header class="topbar"><button class="iconbtn" data-back>←</button><div><h1 style="font-size:17px">Adjust Corners</h1><div class="sub">Kinare kagaz par rakhen — ungli se khainchen</div></div></header>
+  <header class="topbar"><button class="iconbtn" data-back>←</button><div><h1 style="font-size:17px">Kinare Theek Karein</h1><div class="sub">Kinare kagaz par rakhen — ungli se khainchen</div></div></header>
   <div class="stagehint" id="cropHint">Auto edge detection…</div>
   <div class="stage" id="cropStage">
     <div class="cropbox" id="cropBox">
@@ -240,33 +340,33 @@ input,select{font-family:inherit;font-size:16px}
     <canvas id="magnifier" width="220" height="220"></canvas>
   </div>
   <div class="toolbar"><div class="row">
-    <button class="toolbtn" id="btnRotate">⟳ Rotate</button>
-    <button class="toolbtn" id="btnAutoEdge">✦ Auto Edge</button>
-    <button class="toolbtn primary" id="btnCropNext">Filters →</button>
+    <button class="toolbtn" id="btnRotate">⟳ Ghumayen</button>
+    <button class="toolbtn" id="btnAutoEdge">✦ Kinare Khud</button>
+    <button class="toolbtn primary" id="btnCropNext">Filter →</button>
   </div></div>
 </section>
 
 <!-- FILTER -->
 <section class="screen" id="scr-filter">
-  <header class="topbar"><button class="iconbtn" data-back>←</button><div><h1 style="font-size:17px">Scanner Filter</h1><div class="sub">Filter chunen — text saaf parha jaye</div></div></header>
+  <header class="topbar"><button class="iconbtn" data-back>←</button><div><h1 style="font-size:17px">Filter Chunen</h1><div class="sub">Filter chunen — text saaf parha jaye</div></div></header>
   <div class="stage"><canvas id="filterPreview"></canvas></div>
   <div class="toolbar">
     <div class="filterstrip" id="filterStrip"></div>
-    <div class="sliderrow"><span>Strength</span><input type="range" id="strengthRange" min="0" max="100" value="55"><span id="strengthVal">55</span></div>
+    <div class="sliderrow"><span>Tezi</span><input type="range" id="strengthRange" min="0" max="100" value="55"><span id="strengthVal">55</span></div>
     <div class="row" style="margin-top:10px">
-      <button class="toolbtn" id="btnAddPage">＋ Add Page</button>
-      <button class="toolbtn primary" id="btnFilterDone">Done ✓</button>
+      <button class="toolbtn" id="btnAddPage">＋ Page Joren</button>
+      <button class="toolbtn primary" id="btnFilterDone">Ho Gaya ✓</button>
     </div>
   </div>
 </section>
 
 <!-- PAGES -->
 <section class="screen" id="scr-pages">
-  <header class="topbar"><button class="iconbtn" data-back>←</button><div><h1 style="font-size:17px">Scanned Pages</h1><div class="sub">Tartib badlen ya page delete karen</div></div></header>
+  <header class="topbar"><button class="iconbtn" data-back>←</button><div><h1 style="font-size:17px">Scan Kiye Pages</h1><div class="sub">Tartib badlen ya page delete karen</div></div></header>
   <div class="wrap" id="pagesWrap"></div>
   <div class="bottombar"><div class="inner">
-    <button class="btn" id="btnAddMore">＋ Add Page</button>
-    <button class="btn primary" id="btnSaveDoc">💾 Save Document</button>
+    <button class="btn" id="btnAddMore">＋ Page Joren</button>
+    <button class="btn primary" id="btnSaveDoc">💾 Save Karein</button>
   </div></div>
 </section>
 
@@ -280,7 +380,7 @@ input,select{font-family:inherit;font-size:16px}
 
 <script>
 "use strict";
-const APP_VERSION = "v1.2";
+const APP_VERSION = "v1.3";
 const DEFAULT_PIN_HASH = "7c63930f52cf6733e1451b922858fd9f352240870988ce7712e001a9daa77605";
 const CATEGORIES = ["Numberdari / Zameen","Abiana / Zarai Tax","ID Cards","Family","Death Certificates","Education","Bank / NOC","Bike","Solar","Cotton","Reports","Other"];
 const $ = s => document.querySelector(s);
@@ -406,13 +506,44 @@ function renderChips(){
   ["All",...CATEGORIES].forEach(c=>{
     const b=document.createElement("button");
     b.className="chip"+(c===activeCat?" on":""); b.textContent=c;
-    b.onclick=()=>{ activeCat=c; renderChips(); renderDocs(); };
+    b.onclick=()=>{ activeCat=c; renderChips(); renderCatCards(); renderDocs(); };
     box.appendChild(b);
+  });
+}
+
+const CAT_META={
+ "Numberdari / Zameen":["🗺️","#e8f0fe","#1a56c4"],
+ "Abiana / Zarai Tax":["💧","#e0f5f1","#0b7a63"],
+ "ID Cards":["🪪","#f3e8fd","#7c3aed"],
+ "Family":["👨‍👩‍👧","#fde8f1","#c2185b"],
+ "Death Certificates":["🕊️","#eceff4","#475569"],
+ "Education":["🎓","#fff4e0","#b45309"],
+ "Bank / NOC":["🏦","#e6f4ea","#137333"],
+ "Bike":["🏍️","#fdecea","#c5221f"],
+ "Solar":["☀️","#fff8e1","#e37400"],
+ "Cotton":["🌿","#eef7e6","#4d7c0f"],
+ "Reports":["📊","#e8f0fe","#1557b0"],
+ "Other":["🗂️","#eef1f6","#64748f"]};
+function renderCatCards(){
+  const sec=$("#catSection"); if(!sec) return;
+  if(!allDocs.length){ sec.innerHTML=""; return; }
+  const counts={}; allDocs.forEach(d=>counts[d.cat]=(counts[d.cat]||0)+1);
+  const cats=CATEGORIES.filter(c=>counts[c]);
+  sec.innerHTML=`<div class="secttl"><h2>Categories</h2><span>${allDocs.length} files kul</span></div>
+  <div class="catgrid">`+cats.map((c,i)=>{const m=CAT_META[c]||CAT_META.Other;return `
+    <button class="catcard${c===activeCat?" on":""}" data-cat="${esc(c)}" style="animation-delay:${Math.min(i*35,280)}ms">
+      <span class="ic" style="background:${m[1]}">${m[0]}</span>
+      <div class="nm">${esc(c)}</div><div class="ct">${counts[c]} file${counts[c]>1?"s":""}</div>
+    </button>`}).join("")+`</div>`;
+  sec.querySelectorAll(".catcard").forEach(el=>el.onclick=()=>{
+    activeCat = activeCat===el.dataset.cat ? "All" : el.dataset.cat;
+    renderChips(); renderCatCards(); renderDocs();
+    $("#docList").scrollIntoView({behavior:"smooth",block:"start"});
   });
 }
 async function refreshHome(){
   try{ allDocs=await dbAll(); }catch(e){ allDocs=[]; }
-  renderChips(); renderDocs(); updateStorage();
+  renderChips(); renderCatCards(); renderDocs(); updateStorage();
 }
 function renderDocs(){
   const q=$("#searchInput").value.trim().toLowerCase();
@@ -442,13 +573,17 @@ function renderDocs(){
     }
     return;
   }
-  box.innerHTML=`<div class="docgrid">`+list.map(d=>`
-    <button class="doc" data-id="${d.id}">
+  const heading = q ? `Talash ka natija` : (activeCat==="All" ? "Haal ki files" : activeCat);
+  box.innerHTML=`<div class="secttl"><h2>${esc(heading)}</h2><span>${list.length} file${list.length>1?"s":""}</span></div>
+  <div class="doclist">`+list.map((d,i)=>{const m=CAT_META[d.cat]||CAT_META.Other;return `
+    <button class="doc" data-id="${d.id}" style="animation-delay:${Math.min(i*30,300)}ms">
       <div class="thumb">${d.thumb?`<img src="${d.thumb}" alt="">`:`<span class="big">${d.type==="pdf"?"📕":"🖼️"}</span>`}
         <span class="badge">${d.type==="pdf"?"PDF":"IMAGE"}</span></div>
       <div class="meta"><div class="name">${esc(d.name)}</div>
-      <div class="info">${esc(d.cat)}<br>${fmtSize(d.size)}${d.pages?` · ${d.pages} page${d.pages>1?"s":""}`:""} · ${fmtDate(d.created)}</div></div>
-    </button>`).join("")+`</div>`;
+      <div class="info"><span class="catchip" style="background:${m[1]};color:${m[2]}">${esc(d.cat)}</span>
+      <span>${fmtSize(d.size)}${d.pages?` · ${d.pages} page${d.pages>1?"s":""}`:""} · ${fmtDate(d.created)}</span></div></div>
+      <span class="chev">›</span>
+    </button>`}).join("")+`</div>`;
   box.querySelectorAll(".doc").forEach(el=>el.onclick=()=>openViewer(el.dataset.id));
 }
 $("#searchInput").addEventListener("input",renderDocs);
@@ -461,10 +596,10 @@ async function updateStorage(){
     if(navigator.storage&&navigator.storage.estimate){
       const e=await navigator.storage.estimate();
       if(e.quota){ $("#storageBar").style.width=Math.min(100,(e.usage/e.quota)*100)+"%";
-        quotaText=` · Phone storage used ${fmtSize(e.usage)} / ${fmtSize(e.quota)}`; }
+        quotaText=` · Phone jagah ${fmtSize(e.usage)} / ${fmtSize(e.quota)}`; }
     }
   }catch(_){}
-  box.firstChild.textContent=`📦 ${allDocs.length} document${allDocs.length===1?"":"s"} · ${fmtSize(total)}${quotaText}`;
+  box.firstChild.textContent=`📦 ${allDocs.length} files · ${fmtSize(total)}${quotaText}`;
 }
 async function checkSpace(bytes){
   try{
