@@ -11,4 +11,4 @@ the user's phone in IndexedDB — nothing is uploaded anywhere.
 Open the GitHub Pages URL on Android Chrome → menu → **Install app**.
 First open needs internet once (scanner/PDF engines cache for offline use).
 
-Version: v1.0
+Version: v1.1

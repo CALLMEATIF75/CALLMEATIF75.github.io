@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--navy:#0b1f3a;--navy2:#12305c;--orange:#f97316;--orange2:#ff8a3d;--bg:#eef2f7;--card:#fff;--text:#16233a;--muted:#68788f;--line:#dde5ef;--danger:#d92d20;--ok:#12805c;--radius:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -47,7 +47,12 @@ input,select{font-family:inherit;font-size:16px}
 .doc .meta{padding:10px 12px 12px}
 .doc .name{font-weight:700;font-size:14.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 .doc .info{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}
-.empty{text-align:center;color:var(--muted);padding:56px 24px}
+.empty{text-align:center;color:var(--muted);padding:28px 18px}
+.drivecard{background:linear-gradient(160deg,#eff6ff,#fff);border:1.5px solid #bfdbfe;border-radius:18px;padding:20px 18px;margin:14px 0;text-align:left;box-shadow:0 6px 20px rgba(11,42,74,.08)}
+.drivecard h3{margin:0 0 8px;color:var(--navy);font-size:19px}
+.drivecard ol{margin:10px 0 12px;padding-left:22px;line-height:1.75;color:var(--text);font-size:14.5px}
+.drivecard .privacy{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.55;margin-top:12px}
+.btn.drive{width:100%;background:linear-gradient(145deg,#1a73e8,#1557b0);color:#fff;border-color:transparent;font-size:16.5px;padding:16px 12px;box-shadow:0 6px 18px rgba(26,115,232,.35)}
 .empty .big{font-size:64px;margin-bottom:12px}
 .empty h3{color:var(--text);margin:0 0 6px}
 .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
@@ -179,6 +184,7 @@ input,select{font-family:inherit;font-size:16px}
     </div>
     <div class="chips" id="catChips"></div>
     <div class="storage" id="storageBox">Storage…<div class="bar"><i id="storageBar"></i></div></div>
+    <button class="btn drive" id="btnDrive" style="margin:12px 0 4px">☁️ Google Drive se Files Layen</button>
     <div id="docList"></div>
     <div class="ver" id="homeVer"></div>
   </div>
@@ -271,9 +277,9 @@ input,select{font-family:inherit;font-size:16px}
 
 <script>
 "use strict";
-const APP_VERSION = "v1.0";
+const APP_VERSION = "v1.1";
 const DEFAULT_PIN_HASH = "7c63930f52cf6733e1451b922858fd9f352240870988ce7712e001a9daa77605";
-const CATEGORIES = ["Numberdari / Zameen","Abiana / Zarai Tax","ID Cards","Family","Death Certificates","Education","Bank","Other"];
+const CATEGORIES = ["Numberdari / Zameen","Abiana / Zarai Tax","ID Cards","Family","Death Certificates","Education","Bank / NOC","Bike","Solar","Cotton","Reports","Other"];
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -412,8 +418,23 @@ function renderDocs(){
   list.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="size"?b.size-a.size:b.created-a.created);
   const box=$("#docList");
   if(!list.length){
-    box.innerHTML=`<div class="empty"><div class="big">🗂️</div><h3>${allDocs.length?"Kuch nahi mila":"Abhi koi document nahi"}</h3>
-      <p>${allDocs.length?"Search ya category badal kar dekhen.":"Neeche <b>Scan</b> dabayen ya <b>Import</b> se PDF / photo layen."}</p></div>`;
+    if(allDocs.length){
+      box.innerHTML=`<div class="empty"><div class="big">🗂️</div><h3>Kuch nahi mila</h3><p>Search ya category badal kar dekhen.</p></div>`;
+    }else{
+      box.innerHTML=`<div class="drivecard">
+        <h3>☁️ Apni Google Drive se files layen</h3>
+        <ol>
+          <li>Neeche wala neela button <b>“Google Drive se Files Layen”</b> dabayen.</li>
+          <li>Khulne wali list mein <b>Google Drive</b> choose karein — apna hi account hoga.</li>
+          <li><b>Important Documents</b> folder kholen aur tamam files select karein (file par dair tak dabane se kai files aik sath select hoti hain).</li>
+          <li>Files is app mein aa jayengi, naam ke hisaab se categories khud lag jayengi, aur phir <b>offline bhi chalengi</b>.</li>
+        </ol>
+        <button class="btn drive" id="btnDriveEmpty">☁️ Google Drive se Files Layen</button>
+        <div class="privacy">🔒 <b>Leak nahi hoga:</b> har shakhs apni Google Drive jorta hai, files sirf usi ke phone par ati hain. Koi aur aap ki files nahi dekh sakta, aur kuch bhi internet par upload nahi hota.</div>
+      </div>
+      <div class="empty" style="padding-top:6px"><p>Ya neeche <b>Scan</b> se naya document scan karein.</p></div>`;
+      const bd=$("#btnDriveEmpty"); if(bd) bd.onclick=openDrivePicker;
+    }
     return;
   }
   box.innerHTML=`<div class="docgrid">`+list.map(d=>`
@@ -515,44 +536,68 @@ function imageThumb(blob,maxW=340){
   });
 }
 
-/* ---------- Import ---------- */
-let importCat="Other";
+/* ---------- Import / Google Drive ---------- */
+let importCat="auto";
+function guessCategory(name){
+  const n=name.toLowerCase();
+  if(/id card|id cards|cnic|identity/.test(n)) return "ID Cards";
+  if(/death/.test(n)) return "Death Certificates";
+  if(/zarai|abiana/.test(n)) return "Abiana / Zarai Tax";
+  if(/numberdari|village map|attested record|voting|partition|home land|warasat|wirasat|zameen|khasra|khata/.test(n)) return "Numberdari / Zameen";
+  if(/bike|motorcycle/.test(n)) return "Bike";
+  if(/solar/.test(n)) return "Solar";
+  if(/noc|bank|cheque|check|mcb|nrsp/.test(n)) return "Bank / NOC";
+  if(/cotton|kapas/.test(n)) return "Cotton";
+  if(/report/.test(n)) return "Reports";
+  if(/education|study|datesheet|certificate|domicile|birth|marriage|experience|vu /.test(n)) return "Education";
+  if(/family|grandmother|grandfather/.test(n)) return "Family";
+  return "Other";
+}
+function openDrivePicker(){
+  importCat="auto";
+  toast("Google Drive choose karein, phir Important Documents folder se files select karein");
+  $("#fileImport").click();
+}
+$("#btnDrive").onclick=openDrivePicker;
 $("#btnImport").onclick=()=>{
-  openModal(`<h2>Import Documents</h2><p class="hint">PDF ya photos chunen — aik sath kai files ho sakti hain. Files sirf is phone par save hongi.</p>
-    <div class="field"><label>Category</label><select id="impCat">${CATEGORIES.map(c=>`<option ${c===importCat?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
+  openModal(`<h2>Import Documents</h2><p class="hint">Google Drive, phone storage ya kahin se bhi PDF/photos chunen — aik sath kai files ho sakti hain. Files sirf is phone par save hongi, leak nahi hongi.</p>
+    <div class="field"><label>Category</label><select id="impCat"><option value="auto" ${importCat==="auto"?"selected":""}>Auto — naam se khud lagegi</option>${CATEGORIES.map(c=>`<option ${c===importCat?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
     <div class="actions"><button class="btn" onclick="history.back()">Cancel</button>
-    <button class="btn primary" id="impGo">📂 Choose Files</button></div>`);
+    <button class="btn primary" id="impGo">☁️ Google Drive / Files Chunen</button></div>`);
   $("#impGo").onclick=()=>{ importCat=$("#impCat").value; closeModal(); $("#fileImport").click(); };
 };
 $("#fileImport").addEventListener("change",async e=>{
   const files=[...e.target.files]; e.target.value="";
   if(!files.length) return;
-  let saved=0, skipped=[];
-  for(const f of files){
+  let saved=0, skipped=[], dup=0;
+  const existing=new Set(allDocs.map(d=>d.name.toLowerCase()+"|"+d.size));
+  for(let i=0;i<files.length;i++){
+    const f=files[i];
     const isPdf=f.type==="application/pdf"||/\.pdf$/i.test(f.name);
     const isImg=f.type.startsWith("image/");
     if(!isPdf&&!isImg){ skipped.push(f.name+" (sirf PDF/image)"); continue; }
-    if(f.size>20*1048576){
-      const ok=await confirmModal("Bari file — "+fmtSize(f.size),
-        `<b>${esc(f.name)}</b> bohat bari hai (${fmtSize(f.size)}). Phone storage mein jagah legi aur khulne mein waqt lag sakta hai. Phir bhi save karen?`,"Save karen");
-      if(!ok){ skipped.push(f.name); continue; }
-    }
+    const cleanName=f.name.replace(/\.[^.]+$/,"");
+    if(existing.has(cleanName.toLowerCase()+"|"+f.size)){ dup++; continue; }
     if(!(await checkSpace(f.size))){ skipped.push(f.name+" (storage full)"); continue; }
-    busy(true,`Saving ${f.name}…`);
+    busy(true,`File ${i+1} / ${files.length} — ${f.name} save ho rahi hai…`);
+    await tick();
     try{
       let pages=null,thumb=null;
       if(isPdf){ try{ const info=await pdfInfo(f); pages=info.pages; thumb=info.thumb; }catch(_){} }
       else thumb=await imageThumb(f);
-      await dbPut({id:newId(),name:f.name.replace(/\.[^.]+$/,""),cat:importCat,
+      await dbPut({id:newId(),name:cleanName,cat:importCat==="auto"?guessCategory(f.name):importCat,
         type:isPdf?"pdf":"image",mime:f.type||(isPdf?"application/pdf":"image/jpeg"),
         size:f.size,pages,thumb,created:Date.now(),blob:f});
+      existing.add(cleanName.toLowerCase()+"|"+f.size);
       saved++;
     }catch(err){ skipped.push(f.name+" ("+(err.message||"error")+")"); }
   }
   busy(false);
+  activeCat="All"; $("#searchInput").value="";
   await refreshHome();
-  toast(saved?`✓ ${saved} document${saved>1?"s":""} save ho gaya`:"Koi file save nahi hui");
-  if(skipped.length) setTimeout(()=>toast("Skip: "+skipped.join(", ")),600);
+  toast(saved?`✓ ${saved} document${saved>1?"s":""} aa gaya — ab offline bhi chalega`:"Koi file save nahi hui");
+  if(dup) setTimeout(()=>toast(dup+" file pehle se mojood thi, dobara nahi li"),700);
+  if(skipped.length) setTimeout(()=>toast("Skip: "+skipped.join(", ")),1400);
 });
 
 /* ---------- Viewer ---------- */

@@ -1,12 +1,12 @@
 /* Document Vault service worker — offline-first, auto-update */
-const CACHE = "document-vault-v1.0";
+const CACHE = "document-vault-v1.1";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icon.svg",
-  "./icon.svg",
-  "./icon.svg"
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-maskable-512.png"
 ];
 /* Scanner/PDF engines — pehli dafa internet se, phir cache se offline */
 const ENGINES = [
