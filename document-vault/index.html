@@ -444,7 +444,7 @@ html.light .doc .thumb{background:linear-gradient(160deg,#f3e8e2,#e8eef7)}
 
 <script>
 "use strict";
-const APP_VERSION = "v1.4";
+const APP_VERSION = "v1.5";
 const DEFAULT_PIN_HASH = "7c63930f52cf6733e1451b922858fd9f352240870988ce7712e001a9daa77605";
 const CATEGORIES = ["Numberdari / Zameen","Abiana / Zarai Tax","ID Cards","Family","Death Certificates","Education","Bank / NOC","Bike","Solar","Cotton","Reports","Other"];
 
@@ -519,7 +519,7 @@ fileSaving:"save ho rahi hai…",onlyPdfImage:"sirf PDF/image",
 connectSetupTitle:"Connect Google Drive",
 connectSetupBody:"Asal Drive connect tayyar hai, sirf aik cheez baqi hai: Google ka <b>Client ID</b> lagna hai. Ye setup aik dafa ka hai aur Kai kar dega — aap ko password kahin nahi dena.",
 connectSetupBody2:"Tab tak neeche walay backup button <b>“Drive / Files se chunen”</b> se files la sakte hain. Files sirf is phone par ati hain, leak nahi hoti.",
-ok:"Theek hai",driveDisconnected:"Google Drive disconnect ho gaya — files phone par mehfooz hain",
+ok:"Theek hai",driveDisconnected:"Google Drive disconnect ho gaya — files phone par mehfooz hain",driveNotAllowed:"Ye Google account allowed nahi hai. Sirf apna account ateef130@gmail.com choose karein, phir dobara Connect dabayen.",driveCancelled:"Google sign-in band ho gaya — dobara Connect dabakar apna account choose karein.",
 cats:{"All":"Sab","Numberdari / Zameen":"Numberdari / Zameen","Abiana / Zarai Tax":"Abiana / Zarai Tax","ID Cards":"ID Cards","Family":"Family","Death Certificates":"Death Certificates","Education":"Education","Bank / NOC":"Bank / NOC","Bike":"Bike","Solar":"Solar","Cotton":"Cotton","Reports":"Reports","Other":"Other"}},
 ur:{enterPin:"اپنا پن کوڈ لکھیں",appSub:"تمام دستاویزات فون پر — آف لائن",searchPh:"🔍 فائل کا نام لکھیں…",
 sortNew:"نئی پہلے",sortOld:"پرانی پہلے",sortName:"نام A–Z",sortSize:"بڑی پہلے",
@@ -590,7 +590,7 @@ fileSaving:"محفوظ ہو رہی ہے…",onlyPdfImage:"صرف PDF/تصویر"
 connectSetupTitle:"گوگل ڈرائیو جوڑیں",
 connectSetupBody:"اصل ڈرائیو جوڑ تیار ہے، صرف ایک چیز باقی ہے: گوگل کا <b>Client ID</b> لگنا ہے۔ یہ سیٹ اپ ایک دفعہ کا ہے اور Kai کر دے گا — آپ کو پاس ورڈ کہیں نہیں دینا۔",
 connectSetupBody2:"تب تک نیچے والے بیک اپ بٹن <b>”ڈرائیو / فائلز سے چنیں“</b> سے فائلیں لا سکتے ہیں۔ فائلیں صرف اس فون پر آتی ہیں، لیک نہیں ہوتیں۔",
-ok:"ٹھیک ہے",driveDisconnected:"گوگل ڈرائیو منقطع ہو گئی — فائلیں فون پر محفوظ ہیں",
+ok:"ٹھیک ہے",driveDisconnected:"گوگل ڈرائیو منقطع ہو گئی — فائلیں فون پر محفوظ ہیں",driveNotAllowed:"یہ گوگل اکاؤنٹ اجازت یافتہ نہیں ہے۔ صرف اپنا اکاؤنٹ ateef130@gmail.com منتخب کریں، پھر دوبارہ جوڑیں دبائیں۔",driveCancelled:"گوگل سائن اِن بند ہو گیا — دوبارہ جوڑیں دبا کر اپنا اکاؤنٹ منتخب کریں۔",
 cats:{"All":"سب","Numberdari / Zameen":"نمبرداری / زمین","Abiana / Zarai Tax":"آبیانہ / زرعی ٹیکس","ID Cards":"شناختی کارڈ","Family":"خاندان","Death Certificates":"وفات سرٹیفکیٹ","Education":"تعلیم","Bank / NOC":"بینک / این او سی","Bike":"موٹر سائیکل","Solar":"سولر","Cotton":"کپاس","Reports":"رپورٹس","Other":"دیگر"}},
 en:{enterPin:"Enter your PIN code",appSub:"All documents on your phone — offline",searchPh:"🔍 Type a file name…",
 sortNew:"Newest first",sortOld:"Oldest first",sortName:"Name A–Z",sortSize:"Largest first",
@@ -661,7 +661,7 @@ fileSaving:"is saving…",onlyPdfImage:"PDF/image only",
 connectSetupTitle:"Connect Google Drive",
 connectSetupBody:"Real Drive connect is ready, only one thing remains: Google's <b>Client ID</b> has to be added. This is a one-time setup and Kai will do it — you never have to give your password anywhere.",
 connectSetupBody2:"Until then, bring files with the backup button <b>“Choose from Drive / Files”</b> below. Files come only to this phone, no leak.",
-ok:"OK",driveDisconnected:"Google Drive disconnected — files are safe on the phone",
+ok:"OK",driveDisconnected:"Google Drive disconnected — files are safe on the phone",driveNotAllowed:"This Google account is not allowed. Choose only your account ateef130@gmail.com, then tap Connect again.",driveCancelled:"Google sign-in was closed — tap Connect again and choose your account.",
 cats:{"All":"All","Numberdari / Zameen":"Numberdari / Land","Abiana / Zarai Tax":"Abiana / Farm Tax","ID Cards":"ID Cards","Family":"Family","Death Certificates":"Death Certificates","Education":"Education","Bank / NOC":"Bank / NOC","Bike":"Motorcycle","Solar":"Solar","Cotton":"Cotton","Reports":"Reports","Other":"Other"}}
 };
 let LANG=localStorage.getItem("dv_lang")||"ru";
@@ -1042,7 +1042,7 @@ function guessCategory(name){
 /* ---------- Google Drive connect (asal OAuth) ----------
    Client ID yahan lagega (ye secret nahi hota). Jab tak khaali hai,
    Connect button setup ka message dega aur backup picker chalega. */
-const GOOGLE_CLIENT_ID = ""; // <-- OAuth Web Client ID yahan lagana hai
+const GOOGLE_CLIENT_ID = "258235389157-1oa9vrqnahclnjj6bjst02tiheupod3c.apps.googleusercontent.com"; // OAuth Web Client ID (secret nahi hota)
 const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.readonly";
 let driveToken = null, driveEmail = "";
 function loadGis(){
@@ -1072,10 +1072,19 @@ async function connectDrive(){
       client_id: GOOGLE_CLIENT_ID, scope: DRIVE_SCOPE,
       callback: async (resp)=>{
         busy(false);
-        if(resp.error){ toast("Drive connect nahi hua: "+resp.error); return; }
+        if(resp.error){
+          if(resp.error==="access_denied") toast(t("driveNotAllowed"));
+          else toast("Drive connect nahi hua: "+resp.error);
+          return;
+        }
         driveToken = resp.access_token;
         driveStatus("✓ Google Drive connected — files aa rahi hain…");
         await syncDriveFolder();
+      },
+      error_callback: (err)=>{
+        busy(false);
+        if(err && err.type==="popup_closed") toast(t("driveCancelled"));
+        else toast(t("driveNotAllowed"));
       }
     });
     client.requestAccessToken({prompt:"consent"});
