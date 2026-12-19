@@ -252,6 +252,66 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
 .bottombar .btn{white-space:nowrap;font-size:14.5px}
 .topbar .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== v1.4 Dashboard + Language + Theme + Options ===== */
+html.dark{--bg:#0a1220;--card:#131f33;--text:#e8eef8;--muted:#93a5bf;--line:#22334f;--shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow-md:0 14px 34px rgba(0,0,0,.45)}
+html.dark .searchbar input,html.dark .searchbar select,html.dark .chip,html.dark .storage,html.dark .btn,html.dark .doc,html.dark .pagerow,html.dark .modal,html.dark .field input,html.dark .field select{background:var(--card);color:var(--text)}
+html.dark .btn{color:var(--text)} html.dark .chip{color:var(--muted)} html.dark .chip.on{background:var(--orange);border-color:var(--orange);color:#fff}
+html.dark .drivecard{background:linear-gradient(160deg,#132a4a,#131f33);border-color:#274a7d}
+html.dark .drivecard h3{color:#fff} html.dark .drivecard ol{color:var(--text)}
+html.dark .drivecard .privacy{background:#0c2b21;border-color:#14532d;color:#a7f3d0}
+html.dark .bottombar{background:rgba(13,22,38,.92)}
+html.dark .modal h2,html.dark .field label{color:var(--text)}
+html.dark .doc .thumb{background:#1b2c47}
+html.dark .dashcard,html.dark .statcard,html.dark .qabtn{background:var(--card);color:var(--text)}
+html.light{--bg:#eef1f6;--card:#ffffff;--text:#101c30;--muted:#64748f;--line:#e2e8f2}
+html.light .searchbar input,html.light .searchbar select,html.light .chip,html.light .storage,html.light .btn,html.light .doc,html.light .pagerow,html.light .modal,html.light .field input,html.light .field select{background:var(--card);color:var(--text)}
+html.light .chip{color:var(--muted)} html.light .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+html.light .drivecard{background:linear-gradient(160deg,#eff6ff,#fff);border-color:#bfdbfe}
+html.light .drivecard h3{color:var(--navy)} html.light .drivecard ol{color:var(--text)}
+html.light .drivecard .privacy{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+html.light .bottombar{background:rgba(255,255,255,.9)}
+html.light .modal h2,html.light .field label{color:var(--navy)}
+html.light .doc .thumb{background:linear-gradient(160deg,#f3e8e2,#e8eef7)}
+.dashcard{background:linear-gradient(150deg,#0e2a52,#14407a);color:#fff;border-radius:22px;padding:20px;box-shadow:var(--shadow-md);margin-bottom:14px;position:relative;overflow:hidden}
+.dashcard::after{content:"🗄️";position:absolute;inset-inline-end:8px;bottom:-16px;font-size:92px;opacity:.14}
+.dashcard .greet{font-size:13px;opacity:.85;font-weight:700}
+.dashcard h2{margin:4px 0 4px;font-size:23px;font-weight:850;letter-spacing:-.02em}
+.dashcard .dsub{font-size:13px;opacity:.85;line-height:1.5;max-width:85%}
+.statsrow{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:6px}
+.statcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 12px;box-shadow:var(--shadow-sm);text-align:center;animation:rise .35s var(--ease-out) both}
+.statcard .ic{font-size:22px}
+.statcard .num{font-size:20px;font-weight:850;margin-top:4px;letter-spacing:-.02em}
+.statcard .lbl{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.3}
+.qagrid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.qabtn{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 6px 12px;box-shadow:var(--shadow-sm);font-weight:800;font-size:12.5px;line-height:1.3;transition:transform .14s var(--ease-out);animation:rise .35s var(--ease-out) both}
+.qabtn:active{transform:scale(.95)}
+.qabtn .ic{display:flex;width:44px;height:44px;margin:0 auto 8px;border-radius:14px;align-items:center;justify-content:center;font-size:22px}
+.viewbtn{flex:none;width:50px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow-sm);font-size:19px;color:var(--muted)}
+.doc .docmenu{flex:none;width:36px;height:44px;display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--muted);border-radius:11px}
+.docgrid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:560px){.docgrid2{grid-template-columns:repeat(3,1fr)}}
+.docgrid2 .doc{flex-direction:column;align-items:stretch;padding:12px;gap:10px}
+.docgrid2 .doc .thumb{width:100%;height:118px}
+.docgrid2 .doc .thumb .big{font-size:44px}
+.docgrid2 .doc .chev{display:none}
+.docgrid2 .doc .docmenu{position:absolute;top:6px;inset-inline-end:6px;background:rgba(255,255,255,.85);color:#33415c;height:34px}
+.docgrid2 .doc{position:relative}
+.setrow{display:flex;align-items:center;gap:13px;width:100%;padding:13px 6px;border-bottom:1px solid var(--line)}
+.setrow .ic{font-size:20px;width:28px;text-align:center;flex:none}
+.setrow .tx{flex:1;font-size:15.5px;font-weight:650;text-align:start}
+.setrow select{padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-weight:700;max-width:52%}
+[dir="rtl"] .doc .chev{transform:scaleX(-1)}
+[dir="rtl"] .drivecard ol{padding-left:0;padding-right:22px}
+[dir="rtl"] body{letter-spacing:0}
+[dir="rtl"] .searchbar input,[dir="rtl"] .field input{text-align:right}
+.langbtns{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.langbtn{display:flex;align-items:center;gap:13px;width:100%;padding:16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);font-size:16.5px;font-weight:750;text-align:start}
+.langbtn.on{border-color:var(--orange);box-shadow:0 0 0 3px rgba(249,115,22,.18)}
+.langbtn .tick{margin-inline-start:auto;color:var(--orange);font-weight:900}
+.topbar>div{min-width:0}
+.topbar .sp{flex:1;min-width:4px}
+.searchbar select{font-size:13.5px;max-width:108px;padding:0 6px}
 </style>
 </head>
 <body>
@@ -260,7 +320,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
 <section class="screen active" id="scr-lock">
   <div class="locklogo">🗄️</div>
   <h1>Document Vault</h1>
-  <p class="hint">Apna PIN code likhen</p>
+  <p class="hint" data-i18n="enterPin">Apna PIN code likhen</p>
   <div class="pindots" id="pinDots"></div>
   <div class="pinmsg" id="pinMsg"></div>
   <div class="keypad" id="keypad"></div>
@@ -271,29 +331,32 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
 <section class="screen" id="scr-home">
   <header class="topbar">
     <div class="logo">🗄️</div>
-    <div><h1>Document Vault</h1><div class="sub">Sab documents phone par — offline</div></div>
+    <div><h1>Document Vault</h1><div class="sub" data-i18n="appSub">Sab documents phone par — offline</div></div>
     <div class="sp"></div>
+    <button class="iconbtn" id="btnLang" title="Language">🌐</button>
     <button class="iconbtn" id="btnSettings" title="Settings">⚙️</button>
     <button class="iconbtn" id="btnLock" title="Lock">🔒</button>
   </header>
   <div class="wrap">
+    <div id="dashboard"></div>
     <div class="searchbar">
       <input id="searchInput" type="search" placeholder="🔍 File ka naam likhen…">
-      <select id="sortSel"><option value="new">Nayi pehle</option><option value="name">Naam A–Z</option><option value="size">Bari pehle</option></select>
+      <select id="sortSel"></select>
+      <button class="viewbtn" id="btnView" title="View">▦</button>
     </div>
     <div class="chips" id="catChips"></div>
     <div id="catSection"></div>
     <div class="storage" id="storageBox">Storage…<div class="bar"><i id="storageBar"></i></div></div>
-    <button class="btn drive" id="btnConnectDrive" style="margin:12px 0 4px">🔗 Connect Google Drive</button>
-    <button class="btn" id="btnDrive" style="margin:4px 0">☁️ Drive / Files se chunen (backup)</button>
+    <button class="btn drive" id="btnConnectDrive" style="margin:12px 0 4px" data-i18n="connectDrive">🔗 Connect Google Drive</button>
+    <button class="btn" id="btnDrive" style="margin:4px 0" data-i18n="driveBackupBtn">☁️ Drive / Files se chunen (backup)</button>
     <div id="driveStatus" class="hint" style="text-align:center"></div>
     <div id="docList"></div>
     <div class="ver" id="homeVer"></div>
   </div>
   <div class="bottombar"><div class="inner">
-    <button class="btn primary" id="btnScan">📷 Scan Karein</button>
-    <button class="btn" id="btnGalleryScan">🖼️ Gallery</button>
-    <button class="btn navy" id="btnImport">📥 File Layen</button>
+    <button class="btn primary" id="btnScan" data-i18n="scan">📷 Scan Karein</button>
+    <button class="btn" id="btnGalleryScan" data-i18n="gallery">🖼️ Gallery</button>
+    <button class="btn navy" id="btnImport" data-i18n="importFile">📥 File Layen</button>
   </div></div>
 </section>
 
@@ -307,8 +370,8 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
   </header>
   <div id="viewerBody"></div>
   <div class="bottombar"><div class="inner">
-    <button class="btn primary" id="btnShare">↗ Bhejen</button>
-    <button class="btn" id="btnDownload">⬇ Download</button>
+    <button class="btn primary" id="btnShare" data-i18n="shareBtn">↗ Bhejen</button>
+    <button class="btn" id="btnDownload" data-i18n="downloadBtn">⬇ Download</button>
   </div></div>
 </section>
 
@@ -330,7 +393,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
 
 <!-- CROP -->
 <section class="screen" id="scr-crop">
-  <header class="topbar"><button class="iconbtn" data-back>←</button><div><h1 style="font-size:17px">Kinare Theek Karein</h1><div class="sub">Kinare kagaz par rakhen — ungli se khainchen</div></div></header>
+  <header class="topbar"><button class="iconbtn" data-back>←</button><div><h1 style="font-size:17px" data-i18n="cropTitle">Kinare Theek Karein</h1><div class="sub" data-i18n="cropSub">Kinare kagaz par rakhen — ungli se khainchen</div></div></header>
   <div class="stagehint" id="cropHint">Auto edge detection…</div>
   <div class="stage" id="cropStage">
     <div class="cropbox" id="cropBox">
@@ -340,33 +403,33 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
     <canvas id="magnifier" width="220" height="220"></canvas>
   </div>
   <div class="toolbar"><div class="row">
-    <button class="toolbtn" id="btnRotate">⟳ Ghumayen</button>
-    <button class="toolbtn" id="btnAutoEdge">✦ Kinare Khud</button>
-    <button class="toolbtn primary" id="btnCropNext">Filter →</button>
+    <button class="toolbtn" id="btnRotate" data-i18n="rotate">⟳ Ghumayen</button>
+    <button class="toolbtn" id="btnAutoEdge" data-i18n="autoEdge">✦ Kinare Khud</button>
+    <button class="toolbtn primary" id="btnCropNext" data-i18n="filterNext">Filter →</button>
   </div></div>
 </section>
 
 <!-- FILTER -->
 <section class="screen" id="scr-filter">
-  <header class="topbar"><button class="iconbtn" data-back>←</button><div><h1 style="font-size:17px">Filter Chunen</h1><div class="sub">Filter chunen — text saaf parha jaye</div></div></header>
+  <header class="topbar"><button class="iconbtn" data-back>←</button><div><h1 style="font-size:17px" data-i18n="filterTitle">Filter Chunen</h1><div class="sub" data-i18n="filterSub">Filter chunen — text saaf parha jaye</div></div></header>
   <div class="stage"><canvas id="filterPreview"></canvas></div>
   <div class="toolbar">
     <div class="filterstrip" id="filterStrip"></div>
-    <div class="sliderrow"><span>Tezi</span><input type="range" id="strengthRange" min="0" max="100" value="55"><span id="strengthVal">55</span></div>
+    <div class="sliderrow"><span data-i18n="strength">Tezi</span><input type="range" id="strengthRange" min="0" max="100" value="55"><span id="strengthVal">55</span></div>
     <div class="row" style="margin-top:10px">
-      <button class="toolbtn" id="btnAddPage">＋ Page Joren</button>
-      <button class="toolbtn primary" id="btnFilterDone">Ho Gaya ✓</button>
+      <button class="toolbtn" id="btnAddPage" data-i18n="addPage">＋ Page Joren</button>
+      <button class="toolbtn primary" id="btnFilterDone" data-i18n="done">Ho Gaya ✓</button>
     </div>
   </div>
 </section>
 
 <!-- PAGES -->
 <section class="screen" id="scr-pages">
-  <header class="topbar"><button class="iconbtn" data-back>←</button><div><h1 style="font-size:17px">Scan Kiye Pages</h1><div class="sub">Tartib badlen ya page delete karen</div></div></header>
+  <header class="topbar"><button class="iconbtn" data-back>←</button><div><h1 style="font-size:17px" data-i18n="pagesTitle">Scan Kiye Pages</h1><div class="sub" data-i18n="pagesSub">Tartib badlen ya page delete karen</div></div></header>
   <div class="wrap" id="pagesWrap"></div>
   <div class="bottombar"><div class="inner">
-    <button class="btn" id="btnAddMore">＋ Page Joren</button>
-    <button class="btn primary" id="btnSaveDoc">💾 Save Karein</button>
+    <button class="btn" id="btnAddMore" data-i18n="addPage">＋ Page Joren</button>
+    <button class="btn primary" id="btnSaveDoc" data-i18n="saveDocBtn">💾 Save Karein</button>
   </div></div>
 </section>
 
@@ -377,12 +440,289 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
 <input type="file" id="fileImport" accept="application/pdf,image/*,.pdf" multiple hidden>
 <input type="file" id="fileGallery" accept="image/*" hidden>
 <input type="file" id="fileCapture" accept="image/*" capture="environment" hidden>
+<input type="file" id="fileBackup" accept=".json,.dvbackup,application/json" hidden>
 
 <script>
 "use strict";
-const APP_VERSION = "v1.3";
+const APP_VERSION = "v1.4";
 const DEFAULT_PIN_HASH = "7c63930f52cf6733e1451b922858fd9f352240870988ce7712e001a9daa77605";
 const CATEGORIES = ["Numberdari / Zameen","Abiana / Zarai Tax","ID Cards","Family","Death Certificates","Education","Bank / NOC","Bike","Solar","Cotton","Reports","Other"];
+
+/* ---------- Language: Roman Urdu / Urdu / English ---------- */
+const I18N={
+ru:{enterPin:"Apna PIN code likhen",appSub:"Sab documents phone par — offline",searchPh:"🔍 File ka naam likhen…",
+sortNew:"Nayi pehle",sortOld:"Purani pehle",sortName:"Naam A–Z",sortSize:"Bari pehle",
+connectDrive:"🔗 Connect Google Drive",driveBackupBtn:"☁️ Drive / Files se chunen (backup)",
+scan:"📷 Scan Karein",gallery:"🖼️ Gallery",importFile:"📥 File Layen",shareBtn:"↗ Bhejen",downloadBtn:"⬇ Download",
+cropTitle:"Kinare Theek Karein",cropSub:"Kinare kagaz par rakhen — ungli se khainchen",rotate:"⟳ Ghumayen",
+autoEdge:"✦ Kinare Khud",filterNext:"Filter →",filterTitle:"Filter Chunen",filterSub:"Filter chunen — text saaf parha jaye",
+strength:"Tezi",addPage:"＋ Page Joren",done:"Ho Gaya ✓",pagesTitle:"Scan Kiye Pages",pagesSub:"Tartib badlen ya page delete karen",
+saveDocBtn:"💾 Save Karein",clear:"Clear",wrongPin:"Wrong PIN — ghalat code, dobara likhen",
+tooMany:"Too many wrong tries — 30 seconds ruken",lockVer:"Data sirf is phone par",
+homeVer:"Offline-first · Data sirf is phone par rehta hai",
+greetMorning:"Subah bakhair",greetAfternoon:"Assalam-o-Alaikum",greetEvening:"Sham bakhair",
+dashTitle:"Aap ke documents",dashSub:"Sab files mehfooz, is phone par, baghair internet ke bhi khulti hain.",
+totalFiles:"Kul files",totalSize:"Kul size",totalCats:"Categories",quickActions:"Jaldi kaam",
+qaScan:"Scan",qaGallery:"Gallery",qaImport:"File Layen",qaDrive:"Drive Joren",
+categories:"Categories",filesTotal:"files kul",recent:"Haal ki files",searchResult:"Talash ka natija",
+file:"file",files:"files",page:"page",pages:"pages",all:"Sab",
+nothingFound:"Kuch nahi mila",nothingFoundSub:"Search ya category badal kar dekhen.",
+driveCardTitle:"☁️ Apni Google Drive se files layen",
+driveStep1:"Neeche wala neela button <b>“Connect Google Drive”</b> dabayen aur apna Google account choose karein.",
+driveStep2:"App khud <b>Important Documents</b> folder ki files le ayegi.",
+driveStep3:"Agar connect na ho to backup button se Drive/Files se khud select kar sakte hain.",
+driveStep4:"Files is app mein aa jayengi, naam ke hisaab se categories khud lag jayengi, aur phir <b>offline bhi chalengi</b>.",
+privacy:"🔒 <b>Leak nahi hoga:</b> har shakhs apni Google Drive jorta hai, files sirf usi ke phone par ati hain. Koi aur aap ki files nahi dekh sakta, aur kuch bhi internet par upload nahi hota.",
+orScan:"Ya neeche <b>Scan</b> se naya document scan karein.",
+storage:"Storage",phoneSpace:"Phone jagah",
+open:"Kholen",share:"Bhejen (WhatsApp waghera)",download:"Download",renameCat:"Naam / Category badlen",
+delete:"Delete karen",name:"Naam",category:"Category",save:"Save",cancel:"Cancel",saved:"✓ Save ho gaya",
+deleted:"🗑️ Delete ho gaya",downloaded:"⬇ Download ho gaya",deleteTitle:"Delete karen?",
+deleteBody:"hamesha ke liye delete ho jayega. Ye wapas nahi aayega.",renameHint:"Naam aur category badlen.",
+settings:"Settings",language:"Zuban (Language)",theme:"Theme",themeSystem:"Phone jaisa",themeLight:"Halka (Light)",themeDark:"Gehra (Dark)",
+view:"Dikhawa",viewList:"List",viewGrid:"Grid",sortBy:"Tartib",
+changePin:"PIN code badlen",lockNow:"Abhi lock karein",installApp:"Phone par app install karein",
+backupExport:"Backup banayen (sab files)",backupImport:"Backup se wapas layen",
+driveSyncAgain:"Google Drive connected — dobara sync karein",disconnectDrive:"Google Drive disconnect karein",
+storageInfo:"Phone storage",used:"istemal",total:"kul",
+warnBackup:"⚠️ <b>Zaroori:</b> Sab documents sirf <b>is phone</b> par hain — koi cloud backup nahi. App delete karne ya phone badalne se pehle <b>Backup banayen</b> se backup le len ya zaroori documents Share / Download karke kahin aur save kar len.",
+currentPin:"Purana PIN",newPin:"Naya PIN",newPinAgain:"Naya PIN dobara",savePin:"PIN save karein",
+pinHint:"Pehle purana PIN, phir naya PIN (4–8 digits).",pinWrong:"Purana PIN ghalat hai",
+pinDigits:"Naya PIN 4–8 digits ka ho",pinSame:"Naya PIN dono jagah aik jaisa likhen",pinChanged:"✓ PIN badal gaya",
+importTitle:"File Layen",importHint:"Google Drive, phone storage ya kahin se bhi PDF/photos chunen — aik sath kai files ho sakti hain. Files sirf is phone par save hongi, leak nahi hongi.",
+autoCat:"Auto — naam se khud lagegi",chooseFiles:"☁️ Google Drive / Files Chunen",
+langTitle:"Zuban chunen",langHint:"Poori app is zuban mein ho jayegi aur yaad rahegi.",
+backupMaking:"Backup ban raha hai…",backupDone:"✓ Backup download ho gaya — mehfooz jagah rakhen",
+backupReading:"Backup parh raha hai…",backupRestored:"files backup se wapas aa gayin",backupBad:"Ye backup file sahi nahi hai",
+zoomHint:"Do ungliyon se zoom · double-tap reset",pageImage:"⬇ Page Image",
+pdfNotOpen:"PDF nahi khula",pdfNotOpenSub:"Pehli dafa PDF kholne ke liye internet chahiye (viewer download hota hai, phir offline chalta hai).<br>Ya neeche Download dabakar kisi aur app mein kholen.",
+pdfOpening:"PDF khul raha hai…",pageMaking:"ki image ban rahi hai…",pageFail:"Page image nahi bani: ",
+camOpening:"Camera khul raha hai…",camFrame:"Kagaz ko frame mein rakhen",camFound:"✓ Document mil gaya — photo len",
+camSearching:"Kinare dhoond raha hai… kagaz saaf background par rakhen",
+camFail:"Camera nahi khula — gallery se photo chunen",camPerm:"Camera permission nahi mili. Gallery / camera app se photo len.",
+scanFirst:"Pehle aik page scan karen",torchFail:"Is phone par torch control nahi chala",
+photoLoading:"Photo load ho rahi hai…",photoFail:"Photo nahi khuli",
+cropAuto:"✦ Auto edge detection chal rahi hai…",cropFound:"✓ Kinare khud mil gaye — zaroorat ho to ungli se theek karen",
+cropManual:"Kinare khud nahi mile — chaaron konay kagaz ke konon par khainchen",
+edgeSearching:"Kinare dhoond raha hai…",edgeFound:"✓ Kinare mil gaye",edgeNotFound:"Kinare khud nahi mile — hath se theek karen",
+straightening:"Photo seedhi ho rahi hai (perspective)…",savingPage:"High quality page save ho raha hai…",
+pageAdded:"add ho gaya — agla page scan karen",noPages:"Koi page nahi",noPagesSub:"Page Joren dabakar scan karen.",
+pagesHint:"↑ ↓ se tartib badlen · Save par sab pages aik PDF ban jayenge",
+addPageWhere:"Agla page kahan se layen?",cameraScan:"Camera se scan",galleryFilter:"Gallery photo par filter",
+saveDocTitle:"Document save karein",saveDocHint:"naam aur category likhen.",format:"Format",
+allPagesOne:"sab pages aik file",imageJpg:"Image (JPG)",docSaving:"Document save ho raha hai…",
+storageFull:"Phone storage full hai",saveFail:"Save nahi hua: ",scanFirstPage:"Pehle page scan karen",
+savedDoc:"save ho gaya",drivePickToast:"Google Drive choose karein, phir Important Documents folder se files select karein",
+importedToast:"aa gaya — ab offline bhi chalega",noneSaved:"Koi file save nahi hui",
+dupToast:"file pehle se mojood thi, dobara nahi li",skipToast:"Skip: ",
+fileSaving:"save ho rahi hai…",onlyPdfImage:"sirf PDF/image",
+connectSetupTitle:"Connect Google Drive",
+connectSetupBody:"Asal Drive connect tayyar hai, sirf aik cheez baqi hai: Google ka <b>Client ID</b> lagna hai. Ye setup aik dafa ka hai aur Kai kar dega — aap ko password kahin nahi dena.",
+connectSetupBody2:"Tab tak neeche walay backup button <b>“Drive / Files se chunen”</b> se files la sakte hain. Files sirf is phone par ati hain, leak nahi hoti.",
+ok:"Theek hai",driveDisconnected:"Google Drive disconnect ho gaya — files phone par mehfooz hain",
+cats:{"All":"Sab","Numberdari / Zameen":"Numberdari / Zameen","Abiana / Zarai Tax":"Abiana / Zarai Tax","ID Cards":"ID Cards","Family":"Family","Death Certificates":"Death Certificates","Education":"Education","Bank / NOC":"Bank / NOC","Bike":"Bike","Solar":"Solar","Cotton":"Cotton","Reports":"Reports","Other":"Other"}},
+ur:{enterPin:"اپنا پن کوڈ لکھیں",appSub:"تمام دستاویزات فون پر — آف لائن",searchPh:"🔍 فائل کا نام لکھیں…",
+sortNew:"نئی پہلے",sortOld:"پرانی پہلے",sortName:"نام A–Z",sortSize:"بڑی پہلے",
+connectDrive:"🔗 گوگل ڈرائیو جوڑیں",driveBackupBtn:"☁️ ڈرائیو / فائلز سے چنیں (بیک اپ)",
+scan:"📷 اسکین کریں",gallery:"🖼️ گیلری",importFile:"📥 فائل لائیں",shareBtn:"↗ بھیجیں",downloadBtn:"⬇ ڈاؤن لوڈ",
+cropTitle:"کنارے ٹھیک کریں",cropSub:"کنارے کاغذ پر رکھیں — انگلی سے کھینچیں",rotate:"⟳ گھمائیں",
+autoEdge:"✦ کنارے خود",filterNext:"فلٹر ←",filterTitle:"فلٹر چنیں",filterSub:"فلٹر چنیں — متن صاف پڑھا جائے",
+strength:"تیزی",addPage:"＋ صفحہ جوڑیں",done:"ہو گیا ✓",pagesTitle:"اسکین کیے صفحات",pagesSub:"ترتیب بدلیں یا صفحہ حذف کریں",
+saveDocBtn:"💾 محفوظ کریں",clear:"صاف",wrongPin:"غلط پن — دوبارہ لکھیں",
+tooMany:"بہت غلط کوششیں — 30 سیکنڈ رکیں",lockVer:"ڈیٹا صرف اس فون پر",
+homeVer:"آف لائن — ڈیٹا صرف اس فون پر رہتا ہے",
+greetMorning:"صبح بخیر",greetAfternoon:"السلام علیکم",greetEvening:"شام بخیر",
+dashTitle:"آپ کی دستاویزات",dashSub:"تمام فائلیں محفوظ، اس فون پر، بغیر انٹرنیٹ کے بھی کھلتی ہیں۔",
+totalFiles:"کل فائلیں",totalSize:"کل سائز",totalCats:"زمرے",quickActions:"جلدی کام",
+qaScan:"اسکین",qaGallery:"گیلری",qaImport:"فائل لائیں",qaDrive:"ڈرائیو جوڑیں",
+categories:"زمرے",filesTotal:"فائلیں کل",recent:"حالیہ فائلیں",searchResult:"تلاش کا نتیجہ",
+file:"فائل",files:"فائلیں",page:"صفحہ",pages:"صفحات",all:"سب",
+nothingFound:"کچھ نہیں ملا",nothingFoundSub:"تلاش یا زمرہ بدل کر دیکھیں۔",
+driveCardTitle:"☁️ اپنی گوگل ڈرائیو سے فائلیں لائیں",
+driveStep1:"نیچے والا نیلا بٹن <b>”گوگل ڈرائیو جوڑیں“</b> دبائیں اور اپنا گوگل اکاؤنٹ چنیں۔",
+driveStep2:"ایپ خود <b>Important Documents</b> فولڈر کی فائلیں لے آئے گی۔",
+driveStep3:"اگر جوڑ نہ ہو تو بیک اپ بٹن سے ڈرائیو/فائلز سے خود چن سکتے ہیں۔",
+driveStep4:"فائلیں اس ایپ میں آ جائیں گی، نام کے حساب سے زمرے خود لگ جائیں گے، اور پھر <b>آف لائن بھی چلیں گی</b>۔",
+privacy:"🔒 <b>لیک نہیں ہوگا:</b> ہر شخص اپنی گوگل ڈرائیو جوڑتا ہے، فائلیں صرف اسی کے فون پر آتی ہیں۔ کوئی اور آپ کی فائلیں نہیں دیکھ سکتا، اور کچھ بھی انٹرنیٹ پر اپ لوڈ نہیں ہوتا۔",
+orScan:"یا نیچے <b>اسکین</b> سے نئی دستاویز اسکین کریں۔",
+storage:"اسٹوریج",phoneSpace:"فون جگہ",
+open:"کھولیں",share:"بھیجیں (واٹس ایپ وغیرہ)",download:"ڈاؤن لوڈ",renameCat:"نام / زمرہ بدلیں",
+delete:"حذف کریں",name:"نام",category:"زمرہ",save:"محفوظ",cancel:"منسوخ",saved:"✓ محفوظ ہو گیا",
+deleted:"🗑️ حذف ہو گیا",downloaded:"⬇ ڈاؤن لوڈ ہو گیا",deleteTitle:"حذف کریں؟",
+deleteBody:"ہمیشہ کے لیے حذف ہو جائے گا۔ یہ واپس نہیں آئے گا۔",renameHint:"نام اور زمرہ بدلیں۔",
+settings:"ترتیبات",language:"زبان (Language)",theme:"تھیم",themeSystem:"فون جیسا",themeLight:"ہلکا (Light)",themeDark:"گہرا (Dark)",
+view:"دکھاوا",viewList:"فہرست",viewGrid:"گرڈ",sortBy:"ترتیب",
+changePin:"پن کوڈ بدلیں",lockNow:"ابھی لاک کریں",installApp:"فون پر ایپ انسٹال کریں",
+backupExport:"بیک اپ بنائیں (تمام فائلیں)",backupImport:"بیک اپ سے واپس لائیں",
+driveSyncAgain:"گوگل ڈرائیو جڑی ہے — دوبارہ ہم آہنگ کریں",disconnectDrive:"گوگل ڈرائیو منقطع کریں",
+storageInfo:"فون اسٹوریج",used:"استعمال",total:"کل",
+warnBackup:"⚠️ <b>ضروری:</b> تمام دستاویزات صرف <b>اس فون</b> پر ہیں — کوئی کلاؤڈ بیک اپ نہیں۔ ایپ حذف کرنے یا فون بدلنے سے پہلے <b>بیک اپ بنائیں</b> سے بیک اپ لے لیں یا ضروری دستاویزات بھیج / ڈاؤن لوڈ کر کے کہیں اور محفوظ کر لیں۔",
+currentPin:"پرانا پن",newPin:"نیا پن",newPinAgain:"نیا پن دوبارہ",savePin:"پن محفوظ کریں",
+pinHint:"پہلے پرانا پن، پھر نیا پن (4–8 ہندسے)۔",pinWrong:"پرانا پن غلط ہے",
+pinDigits:"نیا پن 4–8 ہندسوں کا ہو",pinSame:"نیا پن دونوں جگہ ایک جیسا لکھیں",pinChanged:"✓ پن بدل گیا",
+importTitle:"فائل لائیں",importHint:"گوگل ڈرائیو، فون اسٹوریج یا کہیں سے بھی PDF/تصاویر چنیں — ایک ساتھ کئی فائلیں ہو سکتی ہیں۔ فائلیں صرف اس فون پر محفوظ ہوں گی، لیک نہیں ہوں گی۔",
+autoCat:"خودکار — نام سے خود لگے گا",chooseFiles:"☁️ گوگل ڈرائیو / فائلز چنیں",
+langTitle:"زبان چنیں",langHint:"پوری ایپ اس زبان میں ہو جائے گی اور یاد رہے گی۔",
+backupMaking:"بیک اپ بن رہا ہے…",backupDone:"✓ بیک اپ ڈاؤن لوڈ ہو گیا — محفوظ جگہ رکھیں",
+backupReading:"بیک اپ پڑھ رہا ہے…",backupRestored:"فائلیں بیک اپ سے واپس آ گئیں",backupBad:"یہ بیک اپ فائل درست نہیں ہے",
+zoomHint:"دو انگلیوں سے زوم · ڈبل ٹیپ ری سیٹ",pageImage:"⬇ صفحہ تصویر",
+pdfNotOpen:"PDF نہیں کھلا",pdfNotOpenSub:"پہلی دفعہ PDF کھولنے کے لیے انٹرنیٹ چاہیے (ویور ڈاؤن لوڈ ہوتا ہے، پھر آف لائن چلتا ہے)۔<br>یا نیچے ڈاؤن لوڈ دبا کر کسی اور ایپ میں کھولیں۔",
+pdfOpening:"PDF کھل رہا ہے…",pageMaking:"کی تصویر بن رہی ہے…",pageFail:"صفحہ تصویر نہیں بنی: ",
+camOpening:"کیمرہ کھل رہا ہے…",camFrame:"کاغذ کو فریم میں رکھیں",camFound:"✓ دستاویز مل گئی — تصویر لیں",
+camSearching:"کنارے ڈھونڈ رہا ہے… کاغذ صاف پس منظر پر رکھیں",
+camFail:"کیمرہ نہیں کھلا — گیلری سے تصویر چنیں",camPerm:"کیمرہ اجازت نہیں ملی۔ گیلری / کیمرہ ایپ سے تصویر لیں۔",
+scanFirst:"پہلے ایک صفحہ اسکین کریں",torchFail:"اس فون پر ٹارچ کنٹرول نہیں چلا",
+photoLoading:"تصویر لوڈ ہو رہی ہے…",photoFail:"تصویر نہیں کھلی",
+cropAuto:"✦ خودکار کنارے تلاش جاری ہے…",cropFound:"✓ کنارے خود مل گئے — ضرورت ہو تو انگلی سے ٹھیک کریں",
+cropManual:"کنارے خود نہیں ملے — چاروں کونے کاغذ کے کونوں پر کھینچیں",
+edgeSearching:"کنارے ڈھونڈ رہا ہے…",edgeFound:"✓ کنارے مل گئے",edgeNotFound:"کنارے خود نہیں ملے — ہاتھ سے ٹھیک کریں",
+straightening:"تصویر سیدھی ہو رہی ہے…",savingPage:"اعلیٰ معیار صفحہ محفوظ ہو رہا ہے…",
+pageAdded:"شامل ہو گیا — اگلا صفحہ اسکین کریں",noPages:"کوئی صفحہ نہیں",noPagesSub:"صفحہ جوڑیں دبا کر اسکین کریں۔",
+pagesHint:"↑ ↓ سے ترتیب بدلیں · محفوظ پر تمام صفحات ایک PDF بن جائیں گے",
+addPageWhere:"اگلا صفحہ کہاں سے لائیں؟",cameraScan:"کیمرے سے اسکین",galleryFilter:"گیلری تصویر پر فلٹر",
+saveDocTitle:"دستاویز محفوظ کریں",saveDocHint:"نام اور زمرہ لکھیں۔",format:"فارمیٹ",
+allPagesOne:"تمام صفحات ایک فائل",imageJpg:"تصویر (JPG)",docSaving:"دستاویز محفوظ ہو رہی ہے…",
+storageFull:"فون اسٹوریج بھر گئی ہے",saveFail:"محفوظ نہیں ہوا: ",scanFirstPage:"پہلے صفحہ اسکین کریں",
+savedDoc:"محفوظ ہو گیا",drivePickToast:"گوگل ڈرائیو چنیں، پھر Important Documents فولڈر سے فائلیں چنیں",
+importedToast:"آ گیا — اب آف لائن بھی چلے گا",noneSaved:"کوئی فائل محفوظ نہیں ہوئی",
+dupToast:"فائل پہلے سے موجود تھی، دوبارہ نہیں لی",skipToast:"چھوڑا: ",
+fileSaving:"محفوظ ہو رہی ہے…",onlyPdfImage:"صرف PDF/تصویر",
+connectSetupTitle:"گوگل ڈرائیو جوڑیں",
+connectSetupBody:"اصل ڈرائیو جوڑ تیار ہے، صرف ایک چیز باقی ہے: گوگل کا <b>Client ID</b> لگنا ہے۔ یہ سیٹ اپ ایک دفعہ کا ہے اور Kai کر دے گا — آپ کو پاس ورڈ کہیں نہیں دینا۔",
+connectSetupBody2:"تب تک نیچے والے بیک اپ بٹن <b>”ڈرائیو / فائلز سے چنیں“</b> سے فائلیں لا سکتے ہیں۔ فائلیں صرف اس فون پر آتی ہیں، لیک نہیں ہوتیں۔",
+ok:"ٹھیک ہے",driveDisconnected:"گوگل ڈرائیو منقطع ہو گئی — فائلیں فون پر محفوظ ہیں",
+cats:{"All":"سب","Numberdari / Zameen":"نمبرداری / زمین","Abiana / Zarai Tax":"آبیانہ / زرعی ٹیکس","ID Cards":"شناختی کارڈ","Family":"خاندان","Death Certificates":"وفات سرٹیفکیٹ","Education":"تعلیم","Bank / NOC":"بینک / این او سی","Bike":"موٹر سائیکل","Solar":"سولر","Cotton":"کپاس","Reports":"رپورٹس","Other":"دیگر"}},
+en:{enterPin:"Enter your PIN code",appSub:"All documents on your phone — offline",searchPh:"🔍 Type a file name…",
+sortNew:"Newest first",sortOld:"Oldest first",sortName:"Name A–Z",sortSize:"Largest first",
+connectDrive:"🔗 Connect Google Drive",driveBackupBtn:"☁️ Choose from Drive / Files (backup)",
+scan:"📷 Scan",gallery:"🖼️ Gallery",importFile:"📥 Add File",shareBtn:"↗ Share",downloadBtn:"⬇ Download",
+cropTitle:"Fix Edges",cropSub:"Place edges on the paper — drag with your finger",rotate:"⟳ Rotate",
+autoEdge:"✦ Auto Edges",filterNext:"Filter →",filterTitle:"Choose Filter",filterSub:"Pick a filter — text should read clearly",
+strength:"Strength",addPage:"＋ Add Page",done:"Done ✓",pagesTitle:"Scanned Pages",pagesSub:"Reorder or delete pages",
+saveDocBtn:"💾 Save",clear:"Clear",wrongPin:"Wrong PIN — try again",
+tooMany:"Too many wrong tries — wait 30 seconds",lockVer:"Data only on this phone",
+homeVer:"Offline-first · Data stays only on this phone",
+greetMorning:"Good morning",greetAfternoon:"Assalam-o-Alaikum",greetEvening:"Good evening",
+dashTitle:"Your documents",dashSub:"All files safe on this phone, opening even without internet.",
+totalFiles:"Total files",totalSize:"Total size",totalCats:"Categories",quickActions:"Quick actions",
+qaScan:"Scan",qaGallery:"Gallery",qaImport:"Add File",qaDrive:"Connect Drive",
+categories:"Categories",filesTotal:"files total",recent:"Recent files",searchResult:"Search results",
+file:"file",files:"files",page:"page",pages:"pages",all:"All",
+nothingFound:"Nothing found",nothingFoundSub:"Try a different search or category.",
+driveCardTitle:"☁️ Bring files from your Google Drive",
+driveStep1:"Tap the blue <b>“Connect Google Drive”</b> button and choose your Google account.",
+driveStep2:"The app will bring files from the <b>Important Documents</b> folder itself.",
+driveStep3:"If connect does not work, use the backup button to pick from Drive/Files yourself.",
+driveStep4:"Files will come into this app, categories will be set by name, and then they will <b>work offline too</b>.",
+privacy:"🔒 <b>No leak:</b> everyone connects their own Google Drive, files come only to their own phone. Nobody else can see your files, and nothing is uploaded to the internet.",
+orScan:"Or scan a new document with <b>Scan</b> below.",
+storage:"Storage",phoneSpace:"Phone space",
+open:"Open",share:"Share (WhatsApp etc.)",download:"Download",renameCat:"Rename / Category",
+delete:"Delete",name:"Name",category:"Category",save:"Save",cancel:"Cancel",saved:"✓ Saved",
+deleted:"🗑️ Deleted",downloaded:"⬇ Downloaded",deleteTitle:"Delete?",
+deleteBody:"will be deleted forever. This cannot be undone.",renameHint:"Change the name and category.",
+settings:"Settings",language:"Language",theme:"Theme",themeSystem:"Like phone",themeLight:"Light",themeDark:"Dark",
+view:"View",viewList:"List",viewGrid:"Grid",sortBy:"Sort",
+changePin:"Change PIN code",lockNow:"Lock now",installApp:"Install app on phone",
+backupExport:"Create backup (all files)",backupImport:"Restore from backup",
+driveSyncAgain:"Google Drive connected — sync again",disconnectDrive:"Disconnect Google Drive",
+storageInfo:"Phone storage",used:"used",total:"total",
+warnBackup:"⚠️ <b>Important:</b> All documents are only on <b>this phone</b> — there is no cloud backup. Before deleting the app or changing phones, take a backup with <b>Create backup</b> or Share / Download important documents somewhere safe.",
+currentPin:"Current PIN",newPin:"New PIN",newPinAgain:"New PIN again",savePin:"Save PIN",
+pinHint:"First the old PIN, then a new PIN (4–8 digits).",pinWrong:"Old PIN is wrong",
+pinDigits:"New PIN must be 4–8 digits",pinSame:"Type the new PIN the same in both places",pinChanged:"✓ PIN changed",
+importTitle:"Add Files",importHint:"Choose PDFs/photos from Google Drive, phone storage or anywhere — many files at once. Files save only on this phone, no leak.",
+autoCat:"Auto — set by name",chooseFiles:"☁️ Choose Google Drive / Files",
+langTitle:"Choose language",langHint:"The whole app will switch to this language and remember it.",
+backupMaking:"Creating backup…",backupDone:"✓ Backup downloaded — keep it somewhere safe",
+backupReading:"Reading backup…",backupRestored:"files restored from backup",backupBad:"This backup file is not valid",
+zoomHint:"Pinch to zoom · double-tap to reset",pageImage:"⬇ Page Image",
+pdfNotOpen:"PDF did not open",pdfNotOpenSub:"Opening a PDF the first time needs internet (the viewer downloads, then works offline).<br>Or tap Download below and open it in another app.",
+pdfOpening:"Opening PDF…",pageMaking:"image is being made…",pageFail:"Page image failed: ",
+camOpening:"Opening camera…",camFrame:"Keep the paper inside the frame",camFound:"✓ Document found — take the photo",
+camSearching:"Looking for edges… keep the paper on a plain background",
+camFail:"Camera did not open — choose a photo from gallery",camPerm:"Camera permission not given. Take a photo via gallery / camera app.",
+scanFirst:"Scan a page first",torchFail:"Torch control does not work on this phone",
+photoLoading:"Loading photo…",photoFail:"Photo did not open",
+cropAuto:"✦ Auto edge detection running…",cropFound:"✓ Edges found — adjust with your finger if needed",
+cropManual:"Edges not found — drag all four corners onto the paper corners",
+edgeSearching:"Looking for edges…",edgeFound:"✓ Edges found",edgeNotFound:"Edges not found — adjust by hand",
+straightening:"Straightening photo (perspective)…",savingPage:"Saving high-quality page…",
+pageAdded:"added — scan the next page",noPages:"No pages",noPagesSub:"Tap Add Page to scan.",
+pagesHint:"Use ↑ ↓ to reorder · on Save all pages become one PDF",
+addPageWhere:"Where should the next page come from?",cameraScan:"Scan with camera",galleryFilter:"Filter on gallery photo",
+saveDocTitle:"Save document",saveDocHint:"write a name and category.",format:"Format",
+allPagesOne:"all pages in one file",imageJpg:"Image (JPG)",docSaving:"Saving document…",
+storageFull:"Phone storage is full",saveFail:"Not saved: ",scanFirstPage:"Scan a page first",
+savedDoc:"saved",drivePickToast:"Choose Google Drive, then select files from the Important Documents folder",
+importedToast:"added — now works offline too",noneSaved:"No file was saved",
+dupToast:"file already existed, not taken again",skipToast:"Skipped: ",
+fileSaving:"is saving…",onlyPdfImage:"PDF/image only",
+connectSetupTitle:"Connect Google Drive",
+connectSetupBody:"Real Drive connect is ready, only one thing remains: Google's <b>Client ID</b> has to be added. This is a one-time setup and Kai will do it — you never have to give your password anywhere.",
+connectSetupBody2:"Until then, bring files with the backup button <b>“Choose from Drive / Files”</b> below. Files come only to this phone, no leak.",
+ok:"OK",driveDisconnected:"Google Drive disconnected — files are safe on the phone",
+cats:{"All":"All","Numberdari / Zameen":"Numberdari / Land","Abiana / Zarai Tax":"Abiana / Farm Tax","ID Cards":"ID Cards","Family":"Family","Death Certificates":"Death Certificates","Education":"Education","Bank / NOC":"Bank / NOC","Bike":"Motorcycle","Solar":"Solar","Cotton":"Cotton","Reports":"Reports","Other":"Other"}}
+};
+let LANG=localStorage.getItem("dv_lang")||"ru";
+if(!I18N[LANG])LANG="ru";
+const t=k=>(I18N[LANG]&&I18N[LANG][k])||I18N.ru[k]||k;
+const catLabel=c=>(I18N[LANG].cats&&I18N[LANG].cats[c])||c;
+let viewMode=localStorage.getItem("dv_view")||"list";
+function applyTheme(){
+  const th=localStorage.getItem("dv_theme")||"system";
+  document.documentElement.classList.toggle("dark",th==="dark");
+  document.documentElement.classList.toggle("light",th==="light");
+}
+function applyLang(){
+  document.documentElement.lang=LANG==="ur"?"ur":LANG==="en"?"en":"ur-Latn";
+  document.documentElement.dir=LANG==="ur"?"rtl":"ltr";
+  $$("[data-i18n]").forEach(el=>{ el.textContent=t(el.dataset.i18n); });
+  const si=$("#searchInput"); if(si)si.placeholder=t("searchPh");
+  const sort=$("#sortSel");
+  if(sort){ const cur=sort.value||localStorage.getItem("dv_sort")||"new";
+    sort.innerHTML=`<option value="new">${t("sortNew")}</option><option value="old">${t("sortOld")}</option><option value="name">${t("sortName")}</option><option value="size">${t("sortSize")}</option>`;
+    sort.value=["new","old","name","size"].includes(cur)?cur:"new"; }
+  const vb=$("#btnView"); if(vb)vb.textContent=viewMode==="grid"?"☰":"▦";
+  $("#lockVer").textContent="Document Vault "+APP_VERSION+" · "+t("lockVer");
+  $("#homeVer").textContent="Document Vault "+APP_VERSION+" · "+t("homeVer");
+  const kp=$("#keypad"); if(kp)kp.querySelectorAll("button").forEach(b=>{ if(b.dataset.k==="clear")b.textContent=t("clear"); });
+  renderDashboard(); renderChips(); renderCatCards(); renderDocs(); updateStorage();
+}
+function setLang(l){ LANG=l; localStorage.setItem("dv_lang",l); applyLang(); }
+function openLangChooser(){
+  const opts=[["ru","Roman Urdu","Aa"],["ur","اردو (Urdu)","ع"],["en","English","A"]];
+  openModal(`<h2>${t("langTitle")}</h2><p class="hint">${t("langHint")}</p>
+    <div class="langbtns">${opts.map(o=>`<button class="langbtn${LANG===o[0]?" on":""}" data-lang="${o[0]}"><span style="font-size:22px;width:34px;text-align:center">${o[2]}</span>${o[1]}${LANG===o[0]?'<span class="tick">✓</span>':""}</button>`).join("")}</div>`);
+  $$("#modalBox [data-lang]").forEach(b=>b.onclick=()=>{ setLang(b.dataset.lang); closeModal(); toast("✓ "+b.textContent.replace("✓","").trim()); });
+}
+/* ---------- Dashboard ---------- */
+function renderDashboard(){
+  const el=$("#dashboard"); if(!el)return;
+  const total=allDocs.reduce((s,d)=>s+(d.size||0),0);
+  const cats=new Set(allDocs.map(d=>d.cat)).size;
+  const hr=new Date().getHours();
+  const greet=hr<12?t("greetMorning"):hr<17?t("greetAfternoon"):t("greetEvening");
+  el.innerHTML=`
+  <div class="dashcard"><div class="greet">${greet}</div><h2>${t("dashTitle")}</h2><div class="dsub">${t("dashSub")}</div></div>
+  <div class="statsrow">
+    <div class="statcard"><div class="ic">📁</div><div class="num">${allDocs.length}</div><div class="lbl">${t("totalFiles")}</div></div>
+    <div class="statcard"><div class="ic">💾</div><div class="num">${fmtSize(total)||"0 B"}</div><div class="lbl">${t("totalSize")}</div></div>
+    <div class="statcard"><div class="ic">🗂️</div><div class="num">${cats}</div><div class="lbl">${t("totalCats")}</div></div>
+  </div>
+  <div class="secttl"><h2>${t("quickActions")}</h2></div>
+  <div class="qagrid">
+    <button class="qabtn" id="qaScan"><span class="ic" style="background:#fff1e6">📷</span>${t("qaScan")}</button>
+    <button class="qabtn" id="qaGallery"><span class="ic" style="background:#e8f0fe">🖼️</span>${t("qaGallery")}</button>
+    <button class="qabtn" id="qaImport"><span class="ic" style="background:#e6f4ea">📥</span>${t("qaImport")}</button>
+    <button class="qabtn" id="qaDrive"><span class="ic" style="background:#e3f0ff">☁️</span>${t("qaDrive")}</button>
+  </div>`;
+  $("#qaScan").onclick=()=>$("#btnScan").click();
+  $("#qaGallery").onclick=()=>$("#btnGalleryScan").click();
+  $("#qaImport").onclick=()=>$("#btnImport").click();
+  $("#qaDrive").onclick=()=>$("#btnConnectDrive").click();
+}
+
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -415,7 +755,7 @@ $("#modalBack").addEventListener("click",e=>{ if(e.target.id==="modalBack") hist
 function confirmModal(title,body,okLabel,danger){
   return new Promise(res=>{
     openModal(`<h2>${esc(title)}</h2><p class="hint">${body}</p>
-      <div class="actions"><button class="btn" id="cfNo">Cancel</button>
+      <div class="actions"><button class="btn" id="cfNo">${t("cancel")}</button>
       <button class="btn ${danger?"danger":"primary"}" id="cfYes">${esc(okLabel)}</button></div>`);
     $("#cfNo").onclick=()=>{ history.back(); res(false); };
     $("#cfYes").onclick=()=>{ closeModal(); res(true); };
@@ -449,8 +789,8 @@ async function pinPress(k){
     }else if(pinEntry.length>=5){
       pinFails++; pinEntry="";
       const dots=$("#pinDots"); dots.classList.remove("err"); void dots.offsetWidth; dots.classList.add("err");
-      if(pinFails>=5){ pinLockUntil=Date.now()+30000; pinFails=0; $("#pinMsg").textContent="Too many wrong tries — 30 seconds ruken"; }
-      else $("#pinMsg").textContent="Wrong PIN — ghalat code, dobara likhen";
+      if(pinFails>=5){ pinLockUntil=Date.now()+30000; pinFails=0; $("#pinMsg").textContent=t("tooMany"); }
+      else $("#pinMsg").textContent=t("wrongPin");
       renderPinDots();
     }
   }
@@ -459,13 +799,12 @@ async function pinPress(k){
   const kp=$("#keypad");
   ["1","2","3","4","5","6","7","8","9","clear","0","del"].forEach(k=>{
     const b=document.createElement("button");
-    b.textContent=k==="del"?"⌫":k==="clear"?"Clear":k;
+    b.dataset.k=k; b.textContent=k==="del"?"⌫":k==="clear"?t("clear"):k;
     if(k==="del"||k==="clear")b.className="fn";
     b.onclick=()=>pinPress(k); kp.appendChild(b);
   });
   renderPinDots();
-  $("#lockVer").textContent="Document Vault "+APP_VERSION+" · Data sirf is phone par";
-  $("#homeVer").textContent="Document Vault "+APP_VERSION+" · Offline-first · Data sirf is phone par rehta hai";
+  applyTheme();
 })();
 function lockApp(){
   unlocked=false; pinEntry=""; renderPinDots(); stopCamera();
@@ -505,7 +844,7 @@ function renderChips(){
   const box=$("#catChips"); box.innerHTML="";
   ["All",...CATEGORIES].forEach(c=>{
     const b=document.createElement("button");
-    b.className="chip"+(c===activeCat?" on":""); b.textContent=c;
+    b.className="chip"+(c===activeCat?" on":""); b.textContent=catLabel(c);
     b.onclick=()=>{ activeCat=c; renderChips(); renderCatCards(); renderDocs(); };
     box.appendChild(b);
   });
@@ -529,11 +868,11 @@ function renderCatCards(){
   if(!allDocs.length){ sec.innerHTML=""; return; }
   const counts={}; allDocs.forEach(d=>counts[d.cat]=(counts[d.cat]||0)+1);
   const cats=CATEGORIES.filter(c=>counts[c]);
-  sec.innerHTML=`<div class="secttl"><h2>Categories</h2><span>${allDocs.length} files kul</span></div>
+  sec.innerHTML=`<div class="secttl"><h2>${t("categories")}</h2><span>${allDocs.length} ${t("filesTotal")}</span></div>
   <div class="catgrid">`+cats.map((c,i)=>{const m=CAT_META[c]||CAT_META.Other;return `
     <button class="catcard${c===activeCat?" on":""}" data-cat="${esc(c)}" style="animation-delay:${Math.min(i*35,280)}ms">
       <span class="ic" style="background:${m[1]}">${m[0]}</span>
-      <div class="nm">${esc(c)}</div><div class="ct">${counts[c]} file${counts[c]>1?"s":""}</div>
+      <div class="nm">${esc(catLabel(c))}</div><div class="ct">${counts[c]} ${counts[c]>1?t("files"):t("file")}</div>
     </button>`}).join("")+`</div>`;
   sec.querySelectorAll(".catcard").forEach(el=>el.onclick=()=>{
     activeCat = activeCat===el.dataset.cat ? "All" : el.dataset.cat;
@@ -543,51 +882,57 @@ function renderCatCards(){
 }
 async function refreshHome(){
   try{ allDocs=await dbAll(); }catch(e){ allDocs=[]; }
-  renderChips(); renderCatCards(); renderDocs(); updateStorage();
+  renderDashboard(); renderChips(); renderCatCards(); renderDocs(); updateStorage();
 }
 function renderDocs(){
   const q=$("#searchInput").value.trim().toLowerCase();
   const sort=$("#sortSel").value;
   let list=allDocs.filter(d=>(activeCat==="All"||d.cat===activeCat)&&(!q||d.name.toLowerCase().includes(q)||d.cat.toLowerCase().includes(q)));
-  list.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="size"?b.size-a.size:b.created-a.created);
+  list.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="size"?b.size-a.size:sort==="old"?a.created-b.created:b.created-a.created);
   const box=$("#docList");
   if(!list.length){
     if(allDocs.length){
-      box.innerHTML=`<div class="empty"><div class="big">🗂️</div><h3>Kuch nahi mila</h3><p>Search ya category badal kar dekhen.</p></div>`;
+      box.innerHTML=`<div class="empty"><div class="big">🗂️</div><h3>${t("nothingFound")}</h3><p>${t("nothingFoundSub")}</p></div>`;
     }else{
       box.innerHTML=`<div class="drivecard">
-        <h3>☁️ Apni Google Drive se files layen</h3>
+        <h3>${t("driveCardTitle")}</h3>
         <ol>
-          <li>Neeche wala neela button <b>“Connect Google Drive”</b> dabayen aur apna Google account choose karein.</li>
-          <li>App khud <b>Important Documents</b> folder ki files le ayegi.</li>
-          <li>Agar connect na ho to backup button se Drive/Files se khud select kar sakte hain.</li>
-          <li>Files is app mein aa jayengi, naam ke hisaab se categories khud lag jayengi, aur phir <b>offline bhi chalengi</b>.</li>
+          <li>${t("driveStep1")}</li>
+          <li>${t("driveStep2")}</li>
+          <li>${t("driveStep3")}</li>
+          <li>${t("driveStep4")}</li>
         </ol>
-        <button class="btn drive" id="btnConnectEmpty">🔗 Connect Google Drive</button>
-        <button class="btn" id="btnDriveEmpty" style="margin-top:8px">☁️ Drive / Files se chunen (backup)</button>
-        <div class="privacy">🔒 <b>Leak nahi hoga:</b> har shakhs apni Google Drive jorta hai, files sirf usi ke phone par ati hain. Koi aur aap ki files nahi dekh sakta, aur kuch bhi internet par upload nahi hota.</div>
+        <button class="btn drive" id="btnConnectEmpty">${t("connectDrive")}</button>
+        <button class="btn" id="btnDriveEmpty" style="margin-top:8px">${t("driveBackupBtn")}</button>
+        <div class="privacy">${t("privacy")}</div>
       </div>
-      <div class="empty" style="padding-top:6px"><p>Ya neeche <b>Scan</b> se naya document scan karein.</p></div>`;
+      <div class="empty" style="padding-top:6px"><p>${t("orScan")}</p></div>`;
       const bd=$("#btnDriveEmpty"); if(bd) bd.onclick=openDrivePicker;
       const bc=$("#btnConnectEmpty"); if(bc) bc.onclick=()=>{ if(driveToken) syncDriveFolder(); else connectDrive(); };
     }
     return;
   }
-  const heading = q ? `Talash ka natija` : (activeCat==="All" ? "Haal ki files" : activeCat);
-  box.innerHTML=`<div class="secttl"><h2>${esc(heading)}</h2><span>${list.length} file${list.length>1?"s":""}</span></div>
-  <div class="doclist">`+list.map((d,i)=>{const m=CAT_META[d.cat]||CAT_META.Other;return `
+  const heading = q ? t("searchResult") : (activeCat==="All" ? t("recent") : catLabel(activeCat));
+  box.innerHTML=`<div class="secttl"><h2>${esc(heading)}</h2><span>${list.length} ${list.length>1?t("files"):t("file")}</span></div>
+  <div class="${viewMode==="grid"?"docgrid2":"doclist"}">`+list.map((d,i)=>{const m=CAT_META[d.cat]||CAT_META.Other;return `
     <button class="doc" data-id="${d.id}" style="animation-delay:${Math.min(i*30,300)}ms">
       <div class="thumb">${d.thumb?`<img src="${d.thumb}" alt="">`:`<span class="big">${d.type==="pdf"?"📕":"🖼️"}</span>`}
         <span class="badge">${d.type==="pdf"?"PDF":"IMAGE"}</span></div>
       <div class="meta"><div class="name">${esc(d.name)}</div>
-      <div class="info"><span class="catchip" style="background:${m[1]};color:${m[2]}">${esc(d.cat)}</span>
-      <span>${fmtSize(d.size)}${d.pages?` · ${d.pages} page${d.pages>1?"s":""}`:""} · ${fmtDate(d.created)}</span></div></div>
-      <span class="chev">›</span>
+      <div class="info"><span class="catchip" style="background:${m[1]};color:${m[2]}">${esc(catLabel(d.cat))}</span>
+      <span>${fmtSize(d.size)}${d.pages?` · ${d.pages} ${d.pages>1?t("pages"):t("page")}`:""} · ${fmtDate(d.created)}</span></div></div>
+      <span class="docmenu" data-menu="${d.id}">⋮</span><span class="chev">›</span>
     </button>`}).join("")+`</div>`;
-  box.querySelectorAll(".doc").forEach(el=>el.onclick=()=>openViewer(el.dataset.id));
+  box.querySelectorAll(".doc").forEach(el=>el.onclick=ev=>{
+    const mn=ev.target.closest("[data-menu]");
+    if(mn){ ev.stopPropagation(); const d=allDocs.find(x=>x.id===mn.dataset.menu); if(d)openDocMenu(d,false); return; }
+    openViewer(el.dataset.id);
+  });
 }
 $("#searchInput").addEventListener("input",renderDocs);
-$("#sortSel").addEventListener("change",renderDocs);
+$("#sortSel").addEventListener("change",e=>{ localStorage.setItem("dv_sort",e.target.value); renderDocs(); });
+$("#btnView").onclick=()=>{ viewMode=viewMode==="grid"?"list":"grid"; localStorage.setItem("dv_view",viewMode); $("#btnView").textContent=viewMode==="grid"?"☰":"▦"; renderDocs(); };
+$("#btnLang").onclick=openLangChooser;
 async function updateStorage(){
   const box=$("#storageBox");
   const total=allDocs.reduce((s,d)=>s+(d.size||0),0);
@@ -596,10 +941,10 @@ async function updateStorage(){
     if(navigator.storage&&navigator.storage.estimate){
       const e=await navigator.storage.estimate();
       if(e.quota){ $("#storageBar").style.width=Math.min(100,(e.usage/e.quota)*100)+"%";
-        quotaText=` · Phone jagah ${fmtSize(e.usage)} / ${fmtSize(e.quota)}`; }
+        quotaText=` · ${t("phoneSpace")} ${fmtSize(e.usage)} / ${fmtSize(e.quota)}`; }
     }
   }catch(_){}
-  box.firstChild.textContent=`📦 ${allDocs.length} files · ${fmtSize(total)}${quotaText}`;
+  box.firstChild.textContent=`📦 ${allDocs.length} ${t("files")} · ${fmtSize(total)}${quotaText}`;
 }
 async function checkSpace(bytes){
   try{
@@ -714,10 +1059,10 @@ function driveStatus(msg){
 }
 async function connectDrive(){
   if(!GOOGLE_CLIENT_ID){
-    openModal(`<h2>Connect Google Drive</h2>
-      <p class="hint">Asal Drive connect tayyar hai, sirf aik cheez baqi hai: Google ka <b>Client ID</b> lagna hai. Ye setup aik dafa ka hai aur Kai kar dega — aap ko password kahin nahi dena.</p>
-      <p class="hint">Tab tak neeche walay backup button <b>“Drive / Files se chunen”</b> se files la sakte hain. Files sirf is phone par ati hain, leak nahi hoti.</p>
-      <div class="actions"><button class="btn primary" onclick="history.back()">Theek hai</button></div>`);
+    openModal(`<h2>${t("connectSetupTitle")}</h2>
+      <p class="hint">${t("connectSetupBody")}</p>
+      <p class="hint">${t("connectSetupBody2")}</p>
+      <div class="actions"><button class="btn primary" onclick="history.back()">${t("ok")}</button></div>`);
     return;
   }
   try{
@@ -785,21 +1130,21 @@ function disconnectDrive(){
   }
   driveToken=null; driveEmail="";
   driveStatus("");
-  toast("Google Drive disconnect ho gaya — files phone par mehfooz hain");
+  toast(t("driveDisconnected"));
 }
 
 function openDrivePicker(){
   importCat="auto";
-  toast("Google Drive choose karein, phir Important Documents folder se files select karein");
+  toast(t("drivePickToast"));
   $("#fileDrive").click();
 }
 $("#btnDrive").onclick=openDrivePicker;
 $("#btnConnectDrive").onclick=()=>{ if(driveToken) syncDriveFolder(); else connectDrive(); };
 $("#btnImport").onclick=()=>{
-  openModal(`<h2>Import Documents</h2><p class="hint">Google Drive, phone storage ya kahin se bhi PDF/photos chunen — aik sath kai files ho sakti hain. Files sirf is phone par save hongi, leak nahi hongi.</p>
-    <div class="field"><label>Category</label><select id="impCat"><option value="auto" ${importCat==="auto"?"selected":""}>Auto — naam se khud lagegi</option>${CATEGORIES.map(c=>`<option ${c===importCat?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
-    <div class="actions"><button class="btn" onclick="history.back()">Cancel</button>
-    <button class="btn primary" id="impGo">☁️ Google Drive / Files Chunen</button></div>`);
+  openModal(`<h2>${t("importTitle")}</h2><p class="hint">${t("importHint")}</p>
+    <div class="field"><label>${t("category")}</label><select id="impCat"><option value="auto" ${importCat==="auto"?"selected":""}>${t("autoCat")}</option>${CATEGORIES.map(c=>`<option value="${esc(c)}" ${c===importCat?"selected":""}>${esc(catLabel(c))}</option>`).join("")}</select></div>
+    <div class="actions"><button class="btn" onclick="history.back()">${t("cancel")}</button>
+    <button class="btn primary" id="impGo">${t("chooseFiles")}</button></div>`);
   $("#impGo").onclick=()=>{ importCat=$("#impCat").value; closeModal(); $("#fileImport").click(); };
 };
 async function handleImportFiles(e){
@@ -811,11 +1156,11 @@ async function handleImportFiles(e){
     const f=files[i];
     const isPdf=f.type==="application/pdf"||/\.pdf$/i.test(f.name);
     const isImg=f.type.startsWith("image/");
-    if(!isPdf&&!isImg){ skipped.push(f.name+" (sirf PDF/image)"); continue; }
+    if(!isPdf&&!isImg){ skipped.push(f.name+" ("+t("onlyPdfImage")+")"); continue; }
     const cleanName=f.name.replace(/\.[^.]+$/,"");
     if(existing.has(cleanName.toLowerCase()+"|"+f.size)){ dup++; continue; }
     if(!(await checkSpace(f.size))){ skipped.push(f.name+" (storage full)"); continue; }
-    busy(true,`File ${i+1} / ${files.length} — ${f.name} save ho rahi hai…`);
+    busy(true,`File ${i+1} / ${files.length} — ${f.name} ${t("fileSaving")}`);
     await tick();
     try{
       let pages=null,thumb=null;
@@ -831,9 +1176,9 @@ async function handleImportFiles(e){
   busy(false);
   activeCat="All"; $("#searchInput").value="";
   await refreshHome();
-  toast(saved?`✓ ${saved} document${saved>1?"s":""} aa gaya — ab offline bhi chalega`:"Koi file save nahi hui");
-  if(dup) setTimeout(()=>toast(dup+" file pehle se mojood thi, dobara nahi li"),700);
-  if(skipped.length) setTimeout(()=>toast("Skip: "+skipped.join(", ")),1400);
+  toast(saved?`✓ ${saved} ${t("importedToast")}`:t("noneSaved"));
+  if(dup) setTimeout(()=>toast(dup+" "+t("dupToast")),700);
+  if(skipped.length) setTimeout(()=>toast(t("skipToast")+skipped.join(", ")),1400);
 }
 $("#fileImport").addEventListener("change",handleImportFiles);
 $("#fileDrive").addEventListener("change",handleImportFiles);
@@ -845,16 +1190,16 @@ async function openViewer(id){
   const doc=await dbGet(id); if(!doc) return;
   currentDoc=doc; cleanupViewer();
   $("#viewerTitle").textContent=doc.name;
-  $("#viewerSub").textContent=`${doc.cat} · ${fmtSize(doc.size)}${doc.pages?` · ${doc.pages} pages`:""}`;
+  $("#viewerSub").textContent=`${catLabel(doc.cat)} · ${fmtSize(doc.size)}${doc.pages?` · ${doc.pages} ${t("pages")}`:""}`;
   showScreen("scr-viewer");
   const body=$("#viewerBody"); body.innerHTML="";
   if(doc.type==="image"){
     const url=URL.createObjectURL(doc.blob); viewerUrls.push(url);
     body.innerHTML=`<div id="imgViewWrap"><img id="imgView" src="${url}" alt=""></div>
-      <p style="color:#c8d5e8;text-align:center;font-size:12.5px">Do ungliyon se zoom · double-tap reset</p>`;
+      <p style="color:#c8d5e8;text-align:center;font-size:12.5px">${t("zoomHint")}</p>`;
     initPinchZoom($("#imgViewWrap"),$("#imgView"));
   }else{
-    busy(true,"PDF khul raha hai…");
+    busy(true,t("pdfOpening"));
     try{
       const lib=await loadPdfJs();
       const data=await doc.blob.arrayBuffer();
@@ -868,13 +1213,13 @@ async function openViewer(id){
         div.className="page"; div.dataset.page=p; div.style.minHeight="420px";
         div.innerHTML=`<div style="padding:40px;text-align:center;color:#68788f">Page ${p}…</div>
           <span class="pageno">${p} / ${currentPdf.numPages}</span>
-          <button class="pagebtn" data-dl="${p}">⬇ Page Image</button>`;
+          <button class="pagebtn" data-dl="${p}">${t("pageImage")}</button>`;
         body.appendChild(div); io.observe(div);
       }
       body.querySelectorAll("[data-dl]").forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); downloadPageImage(+b.dataset.dl); });
     }catch(err){
-      body.innerHTML=`<div class="empty" style="color:#c8d5e8"><div class="big">📕</div><h3 style="color:#fff">PDF nahi khula</h3>
-        <p>Pehli dafa PDF kholne ke liye internet chahiye (viewer download hota hai, phir offline chalta hai).<br>Ya neeche Download dabakar kisi aur app mein kholen.</p></div>`;
+      body.innerHTML=`<div class="empty" style="color:#c8d5e8"><div class="big">📕</div><h3 style="color:#fff">${t("pdfNotOpen")}</h3>
+        <p>${t("pdfNotOpenSub")}</p></div>`;
     }
     busy(false);
   }
@@ -896,7 +1241,7 @@ async function renderPdfPage(num,div){
 }
 async function downloadPageImage(num){
   if(!currentPdf||!currentDoc) return;
-  busy(true,`Page ${num} ki image ban rahi hai…`);
+  busy(true,`Page ${num} ${t("pageMaking")}`);
   try{
     const page=await currentPdf.getPage(num);
     const vp=page.getViewport({scale:2.5});
@@ -905,7 +1250,7 @@ async function downloadPageImage(num){
     await page.render({canvasContext:ctx,viewport:vp}).promise;
     const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.92));
     await shareOrDownload(blob,`${currentDoc.name} - page ${num}.jpg`);
-  }catch(e){ toast("Page image nahi bani: "+e.message); }
+  }catch(e){ toast(t("pageFail")+e.message); }
   busy(false);
 }
 function initPinchZoom(wrap,img){
@@ -934,82 +1279,179 @@ async function shareOrDownload(blob,name){
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a"); a.href=url; a.download=name; a.click();
   setTimeout(()=>URL.revokeObjectURL(url),4000);
-  toast("⬇ Download ho gaya");
+  toast(t("downloaded"));
 }
 $("#btnShare").onclick=()=>{ if(currentDoc) shareOrDownload(currentDoc.blob,docFileName(currentDoc)); };
 $("#btnDownload").onclick=async()=>{
   if(!currentDoc) return;
   const url=URL.createObjectURL(currentDoc.blob);
   const a=document.createElement("a"); a.href=url; a.download=docFileName(currentDoc); a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),4000); toast("⬇ Download ho gaya");
+  setTimeout(()=>URL.revokeObjectURL(url),4000); toast(t("downloaded"));
 };
-$("#btnDocMenu").onclick=()=>{
-  if(!currentDoc) return; const d=currentDoc;
-  openModal(`<h2>${esc(d.name)}</h2><p class="hint">${esc(d.cat)} · ${fmtSize(d.size)} · ${fmtDate(d.created)}</p>
-    <button class="menuitem" id="mRename"><span class="ic">✏️</span>Rename / Category</button>
-    <button class="menuitem" id="mShare"><span class="ic">↗</span>Share (WhatsApp waghera)</button>
-    <button class="menuitem" id="mDl"><span class="ic">⬇</span>Download</button>
-    <button class="menuitem danger" id="mDel"><span class="ic">🗑️</span>Delete</button>`);
+function downloadDoc(d){
+  const url=URL.createObjectURL(d.blob);
+  const a=document.createElement("a"); a.href=url; a.download=docFileName(d); a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),4000); toast(t("downloaded"));
+}
+function openDocMenu(d,fromViewer){
+  openModal(`<h2>${esc(d.name)}</h2><p class="hint">${esc(catLabel(d.cat))} · ${fmtSize(d.size)} · ${fmtDate(d.created)}</p>
+    ${fromViewer?"":`<button class="menuitem" id="mOpen"><span class="ic">📂</span>${t("open")}</button>`}
+    <button class="menuitem" id="mRename"><span class="ic">✏️</span>${t("renameCat")}</button>
+    <button class="menuitem" id="mShare"><span class="ic">↗</span>${t("share")}</button>
+    <button class="menuitem" id="mDl"><span class="ic">⬇</span>${t("download")}</button>
+    <button class="menuitem danger" id="mDel"><span class="ic">🗑️</span>${t("delete")}</button>`);
+  const mo=$("#mOpen"); if(mo) mo.onclick=()=>{ closeModal(); openViewer(d.id); };
   $("#mShare").onclick=()=>{ closeModal(); shareOrDownload(d.blob,docFileName(d)); };
-  $("#mDl").onclick=()=>{ closeModal(); $("#btnDownload").click(); };
+  $("#mDl").onclick=()=>{ closeModal(); downloadDoc(d); };
   $("#mRename").onclick=()=>{
-    openModal(`<h2>Rename</h2><p class="hint">Naam aur category badlen.</p>
-      <div class="field"><label>Name</label><input id="rnName" value="${esc(d.name)}"></div>
-      <div class="field"><label>Category</label><select id="rnCat">${CATEGORIES.map(c=>`<option ${c===d.cat?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
-      <div class="actions"><button class="btn" onclick="history.back()">Cancel</button>
-      <button class="btn primary" id="rnSave">Save</button></div>`);
+    openModal(`<h2>${t("renameCat")}</h2><p class="hint">${t("renameHint")}</p>
+      <div class="field"><label>${t("name")}</label><input id="rnName" value="${esc(d.name)}"></div>
+      <div class="field"><label>${t("category")}</label><select id="rnCat">${CATEGORIES.map(c=>`<option value="${esc(c)}" ${c===d.cat?"selected":""}>${esc(catLabel(c))}</option>`).join("")}</select></div>
+      <div class="actions"><button class="btn" onclick="history.back()">${t("cancel")}</button>
+      <button class="btn primary" id="rnSave">${t("save")}</button></div>`);
     $("#rnSave").onclick=async()=>{
       d.name=$("#rnName").value.trim()||d.name; d.cat=$("#rnCat").value;
-      await dbPut(d); closeModal(); openViewerRefresh(); refreshHome(); toast("✓ Save ho gaya");
+      await dbPut(d); closeModal(); if(fromViewer)openViewerRefresh(); refreshHome(); toast(t("saved"));
     };
   };
   $("#mDel").onclick=async()=>{
-    const ok=await confirmModal("Delete karen?",`<b>${esc(d.name)}</b> hamesha ke liye delete ho jayega. Ye wapas nahi aayega.`,"Delete",true);
-    if(ok){ await dbDel(d.id); currentDoc=null; await refreshHome(); history.back(); toast("🗑️ Delete ho gaya"); }
+    const ok=await confirmModal(t("deleteTitle"),`<b>${esc(d.name)}</b> ${t("deleteBody")}`,t("delete"),true);
+    if(ok){ await dbDel(d.id); if(currentDoc&&currentDoc.id===d.id)currentDoc=null;
+      await refreshHome(); if(fromViewer)history.back(); toast(t("deleted")); }
   };
-};
+}
+$("#btnDocMenu").onclick=()=>{ if(currentDoc) openDocMenu(currentDoc,true); };
 function openViewerRefresh(){
   if(!currentDoc)return;
   $("#viewerTitle").textContent=currentDoc.name;
-  $("#viewerSub").textContent=`${currentDoc.cat} · ${fmtSize(currentDoc.size)}${currentDoc.pages?` · ${currentDoc.pages} pages`:""}`;
+  $("#viewerSub").textContent=`${catLabel(currentDoc.cat)} · ${fmtSize(currentDoc.size)}${currentDoc.pages?` · ${currentDoc.pages} ${t("pages")}`:""}`;
 }
+
+/* ---------- Backup / Export ---------- */
+function blobToB64(blob){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=()=>res(String(r.result).split(",")[1]||"");
+    r.onerror=rej; r.readAsDataURL(blob);
+  });
+}
+function b64ToBlob(b64,mime){
+  const bin=atob(b64), arr=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return new Blob([arr],{type:mime||"application/octet-stream"});
+}
+async function exportBackup(){
+  busy(true,t("backupMaking"));
+  try{
+    const docs=await dbAll(), out=[];
+    for(const d of docs){
+      out.push({name:d.name,cat:d.cat,type:d.type,mime:d.mime,size:d.size,
+        pages:d.pages,thumb:d.thumb,created:d.created,data:await blobToB64(d.blob)});
+    }
+    const payload=JSON.stringify({app:"document-vault",version:APP_VERSION,
+      exported:new Date().toISOString(),docs:out});
+    const blob=new Blob([payload],{type:"application/json"});
+    const name="Document-Vault-Backup-"+new Date().toISOString().slice(0,10)+".dvbackup";
+    busy(false);
+    await shareOrDownload(blob,name);
+    toast(t("backupDone"));
+  }catch(e){ busy(false); toast(t("saveFail")+(e.message||e)); }
+}
+async function importBackup(file){
+  busy(true,t("backupReading"));
+  try{
+    const j=JSON.parse(await file.text());
+    if(!j||j.app!=="document-vault"||!Array.isArray(j.docs)) throw new Error(t("backupBad"));
+    const existing=new Set(allDocs.map(d=>d.name.toLowerCase()+"|"+d.size));
+    let saved=0;
+    for(const d of j.docs){
+      if(existing.has(String(d.name).toLowerCase()+"|"+d.size)) continue;
+      const blob=b64ToBlob(d.data,d.mime);
+      await dbPut({id:newId(),name:d.name,cat:CATEGORIES.includes(d.cat)?d.cat:"Other",
+        type:d.type==="image"?"image":"pdf",mime:d.mime,size:blob.size,
+        pages:d.pages||null,thumb:d.thumb||null,created:d.created||Date.now(),blob});
+      saved++;
+    }
+    busy(false); await refreshHome();
+    toast("✓ "+saved+" "+t("backupRestored"));
+  }catch(e){ busy(false); toast(e.message||t("backupBad")); }
+}
+$("#fileBackup").addEventListener("change",e=>{
+  const f=e.target.files[0]; e.target.value="";
+  if(f) importBackup(f);
+});
 
 /* ---------- Settings ---------- */
 let installPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); installPrompt=e; });
-$("#btnSettings").onclick=async()=>{
+async function openSettings(){
   let storageLine="";
   try{ const e=await navigator.storage.estimate();
-    storageLine=`Phone storage: ${fmtSize(e.usage||0)} used / ${fmtSize(e.quota||0)} total`; }catch(_){}
-  openModal(`<h2>Settings</h2><p class="hint">Document Vault ${APP_VERSION}<br>${esc(storageLine)}</p>
-    <div class="warnbox">⚠️ <b>Zaroori:</b> Sab documents sirf <b>is phone</b> par hain — koi cloud backup nahi. App delete karne ya phone badalne se pehle zaroori documents <b>Share / Download</b> karke kahin aur save kar len.</div>
-    ${installPrompt?`<button class="menuitem" id="sInstall"><span class="ic">📲</span>Install app on phone</button>`:""}
-    <button class="menuitem" id="sDrive"><span class="ic">☁️</span>${driveToken?"Google Drive connected — dobara sync karein":"Connect Google Drive"}</button>
-    ${driveToken?`<button class="menuitem" id="sDriveOff"><span class="ic">🔌</span>Disconnect Google Drive</button>`:""}
-    <button class="menuitem" id="sPin"><span class="ic">🔑</span>Change PIN</button>
-    <button class="menuitem" id="sLock"><span class="ic">🔒</span>Lock now</button>`);
+    storageLine=`${t("storageInfo")}: ${fmtSize(e.usage||0)} ${t("used")} / ${fmtSize(e.quota||0)} ${t("total")}`; }catch(_){}
+  const th=localStorage.getItem("dv_theme")||"system";
+  openModal(`<h2>${t("settings")}</h2><p class="hint">Document Vault ${APP_VERSION}<br>${esc(storageLine)}</p>
+    <div class="setrow"><span class="ic">🌐</span><span class="tx">${t("language")}</span>
+      <select id="setLang">
+        <option value="ru" ${LANG==="ru"?"selected":""}>Roman Urdu</option>
+        <option value="ur" ${LANG==="ur"?"selected":""}>اردو</option>
+        <option value="en" ${LANG==="en"?"selected":""}>English</option>
+      </select></div>
+    <div class="setrow"><span class="ic">🎨</span><span class="tx">${t("theme")}</span>
+      <select id="setTheme">
+        <option value="system" ${th==="system"?"selected":""}>${t("themeSystem")}</option>
+        <option value="light" ${th==="light"?"selected":""}>${t("themeLight")}</option>
+        <option value="dark" ${th==="dark"?"selected":""}>${t("themeDark")}</option>
+      </select></div>
+    <div class="setrow"><span class="ic">▦</span><span class="tx">${t("view")}</span>
+      <select id="setView">
+        <option value="list" ${viewMode==="list"?"selected":""}>${t("viewList")}</option>
+        <option value="grid" ${viewMode==="grid"?"selected":""}>${t("viewGrid")}</option>
+      </select></div>
+    <div class="setrow"><span class="ic">↕️</span><span class="tx">${t("sortBy")}</span>
+      <select id="setSort">
+        <option value="new">${t("sortNew")}</option><option value="old">${t("sortOld")}</option>
+        <option value="name">${t("sortName")}</option><option value="size">${t("sortSize")}</option>
+      </select></div>
+    <div class="warnbox" style="margin-top:14px">${t("warnBackup")}</div>
+    ${installPrompt?`<button class="menuitem" id="sInstall"><span class="ic">📲</span>${t("installApp")}</button>`:""}
+    <button class="menuitem" id="sDrive"><span class="ic">☁️</span>${driveToken?t("driveSyncAgain"):t("connectDrive")}</button>
+    ${driveToken?`<button class="menuitem" id="sDriveOff"><span class="ic">🔌</span>${t("disconnectDrive")}</button>`:""}
+    <button class="menuitem" id="sBackupOut"><span class="ic">💾</span>${t("backupExport")}</button>
+    <button class="menuitem" id="sBackupIn"><span class="ic">📥</span>${t("backupImport")}</button>
+    <button class="menuitem" id="sPin"><span class="ic">🔑</span>${t("changePin")}</button>
+    <button class="menuitem" id="sLock"><span class="ic">🔒</span>${t("lockNow")}</button>`);
+  $("#setSort").value=$("#sortSel").value||"new";
+  $("#setLang").onchange=e=>{ setLang(e.target.value); openSettings(); };
+  $("#setTheme").onchange=e=>{ localStorage.setItem("dv_theme",e.target.value); applyTheme(); };
+  $("#setView").onchange=e=>{ viewMode=e.target.value; localStorage.setItem("dv_view",viewMode);
+    $("#btnView").textContent=viewMode==="grid"?"☰":"▦"; renderDocs(); };
+  $("#setSort").onchange=e=>{ $("#sortSel").value=e.target.value;
+    localStorage.setItem("dv_sort",e.target.value); renderDocs(); };
   const ins=$("#sInstall");
   if(ins) ins.onclick=async()=>{ closeModal(); installPrompt.prompt(); await installPrompt.userChoice; installPrompt=null; };
   $("#sLock").onclick=()=>{ closeModal(); lockApp(); };
   $("#sDrive").onclick=()=>{ closeModal(); if(driveToken) syncDriveFolder(); else connectDrive(); };
   const sdo=$("#sDriveOff"); if(sdo) sdo.onclick=()=>{ closeModal(); disconnectDrive(); };
+  $("#sBackupOut").onclick=()=>{ closeModal(); exportBackup(); };
+  $("#sBackupIn").onclick=()=>{ closeModal(); $("#fileBackup").click(); };
   $("#sPin").onclick=()=>{
-    openModal(`<h2>Change PIN</h2><p class="hint">Pehle purana PIN, phir naya PIN (4–8 digits).</p>
-      <div class="field"><label>Current PIN</label><input id="pinOld" type="password" inputmode="numeric" maxlength="8"></div>
-      <div class="field"><label>New PIN</label><input id="pinNew" type="password" inputmode="numeric" maxlength="8"></div>
-      <div class="field"><label>New PIN again</label><input id="pinNew2" type="password" inputmode="numeric" maxlength="8"></div>
-      <div class="actions"><button class="btn" onclick="history.back()">Cancel</button>
-      <button class="btn primary" id="pinSave">Save PIN</button></div>`);
+    openModal(`<h2>${t("changePin")}</h2><p class="hint">${t("pinHint")}</p>
+      <div class="field"><label>${t("currentPin")}</label><input id="pinOld" type="password" inputmode="numeric" maxlength="8"></div>
+      <div class="field"><label>${t("newPin")}</label><input id="pinNew" type="password" inputmode="numeric" maxlength="8"></div>
+      <div class="field"><label>${t("newPinAgain")}</label><input id="pinNew2" type="password" inputmode="numeric" maxlength="8"></div>
+      <div class="actions"><button class="btn" onclick="history.back()">${t("cancel")}</button>
+      <button class="btn primary" id="pinSave">${t("savePin")}</button></div>`);
     $("#pinSave").onclick=async()=>{
       const old=$("#pinOld").value, n1=$("#pinNew").value, n2=$("#pinNew2").value;
-      if(await sha256("document-vault:"+old)!==pinHash()){ toast("Purana PIN ghalat hai"); return; }
-      if(!/^\d{4,8}$/.test(n1)){ toast("Naya PIN 4–8 digits ka ho"); return; }
-      if(n1!==n2){ toast("Naya PIN dono jagah aik jaisa likhen"); return; }
+      if(await sha256("document-vault:"+old)!==pinHash()){ toast(t("pinWrong")); return; }
+      if(!/^\d{4,8}$/.test(n1)){ toast(t("pinDigits")); return; }
+      if(n1!==n2){ toast(t("pinSame")); return; }
       localStorage.setItem("dv_pin_hash",await sha256("document-vault:"+n1));
-      closeModal(); toast("✓ PIN badal gaya");
+      closeModal(); toast(t("pinChanged"));
     };
   };
-};
+}
+$("#btnSettings").onclick=openSettings;
 
 /* ================================================================
    SCANNER — auto edge detection + perspective + CamScanner filters
@@ -1477,7 +1919,7 @@ async function openCamera(){
   showScreen("scr-camera");
   updateCamBadge();
   const status=$("#camStatus");
-  status.textContent="Camera khul raha hai…"; status.className="camstatus";
+  status.textContent=t("camOpening"); status.className="camstatus";
   loadOpenCV(); /* background mein edge detection engine */
   try{
     stopCamera();
@@ -1486,11 +1928,11 @@ async function openCamera(){
       audio:false});
     const v=$("#camVideo"); v.srcObject=camStream;
     await v.play();
-    status.textContent="Kagaz ko frame mein rakhen";
+    status.textContent=t("camFrame");
     startLiveDetect();
   }catch(e){
-    status.textContent="Camera nahi khula — gallery se photo chunen";
-    toast("Camera permission nahi mili. Gallery / camera app se photo len.");
+    status.textContent=t("camFail");
+    toast(t("camPerm"));
     setTimeout(()=>{ if(navStack[navStack.length-1]==="scr-camera") $("#fileCapture").click(); },700);
   }
 }
@@ -1529,10 +1971,10 @@ function startLiveDetect(){
       ctx.closePath();
       ctx.fillStyle="rgba(249,115,22,.16)"; ctx.fill();
       ctx.strokeStyle="#f97316"; ctx.lineWidth=3; ctx.stroke();
-      status.textContent="✓ Document mil gaya — photo len";
+      status.textContent=t("camFound");
       status.className="camstatus good";
     }else{
-      status.textContent="Kinare dhoond raha hai… kagaz saaf background par rakhen";
+      status.textContent=t("camSearching");
       status.className="camstatus";
     }
   },850);
@@ -1541,12 +1983,12 @@ $("#btnScan").onclick=()=>{ lastSource="camera"; openCamera(); };
 $("#btnGalleryScan").onclick=()=>{ lastSource="gallery"; $("#fileGallery").click(); };
 $("#btnCamGallery").onclick=()=>{ lastSource="gallery"; $("#fileGallery").click(); };
 $("#btnCamClose").onclick=()=>history.back();
-$("#btnCamDone").onclick=()=>{ if(scanPages.length){ stopCamera(); renderPages(); showScreen("scr-pages"); } else toast("Pehle aik page scan karen"); };
+$("#btnCamDone").onclick=()=>{ if(scanPages.length){ stopCamera(); renderPages(); showScreen("scr-pages"); } else toast(t("scanFirst")); };
 $("#btnTorch").onclick=async()=>{
   if(!camStream) return;
   const track=camStream.getVideoTracks()[0];
   try{ torchOn=!torchOn; await track.applyConstraints({advanced:[{torch:torchOn}]}); }
-  catch(_){ toast("Is phone par torch control nahi chala"); }
+  catch(_){ toast(t("torchFail")); }
 };
 $("#btnCapture").onclick=async()=>{
   const v=$("#camVideo");
@@ -1562,17 +2004,17 @@ $("#btnCapture").onclick=async()=>{
 $("#fileCapture").addEventListener("change",async e=>{
   const f=e.target.files[0]; e.target.value="";
   if(!f) return;
-  busy(true,"Photo load ho rahi hai…");
+  busy(true,t("photoLoading"));
   try{ capCanvas=await fileToCanvas(f); lastSource="camera"; stopCamera(); await enterCrop(); }
-  catch(_){ toast("Photo nahi khuli"); }
+  catch(_){ toast(t("photoFail")); }
   busy(false);
 });
 $("#fileGallery").addEventListener("change",async e=>{
   const f=e.target.files[0]; e.target.value="";
   if(!f) return;
-  busy(true,"Photo load ho rahi hai…");
+  busy(true,t("photoLoading"));
   try{ capCanvas=await fileToCanvas(f); lastSource="gallery"; stopCamera(); await enterCrop(); }
-  catch(_){ toast("Photo nahi khuli"); }
+  catch(_){ toast(t("photoFail")); }
   busy(false);
 });
 
@@ -1585,13 +2027,13 @@ async function enterCrop(){
   $("#cropImg").src=prev.toDataURL("image/jpeg",0.85);
   await new Promise(r=>{ if($("#cropImg").complete)r(); else $("#cropImg").onload=r; });
   buildHandles(); drawQuad();
-  $("#cropHint").textContent="✦ Auto edge detection chal rahi hai…";
+  $("#cropHint").textContent=t("cropAuto");
   await tick();
   let q=null;
   try{ q=detectQuadJS(capCanvas); }catch(_){}
   if(!q){ const ok=await loadOpenCV(); if(ok) q=detectQuadCV(capCanvas); }
-  if(q){ capQuad=q; drawQuad(); $("#cropHint").textContent="✓ Kinare khud mil gaye — zaroorat ho to ungli se theek karen"; }
-  else $("#cropHint").textContent="Kinare khud nahi mile — chaaron konay kagaz ke konon par khainchen";
+  if(q){ capQuad=q; drawQuad(); $("#cropHint").textContent=t("cropFound"); }
+  else $("#cropHint").textContent=t("cropManual");
 }
 function buildHandles(){
   $$("#cropBox .handle").forEach(h=>h.remove());
@@ -1638,13 +2080,13 @@ function showMagnifier(p,ev){
   ctx.beginPath(); ctx.moveTo(110,88); ctx.lineTo(110,132); ctx.moveTo(88,110); ctx.lineTo(132,110); ctx.stroke();
 }
 $("#btnAutoEdge").onclick=async()=>{
-  busy(true,"Kinare dhoond raha hai…");
+  busy(true,t("edgeSearching"));
   await tick();
   let q=null; try{ q=detectQuadJS(capCanvas); }catch(_){}
   if(!q){ const ok=await loadOpenCV(); if(ok) q=detectQuadCV(capCanvas); }
   busy(false);
-  if(q){ capQuad=q; drawQuad(); $("#cropHint").textContent="✓ Kinare mil gaye"; }
-  else toast("Kinare khud nahi mile — hath se theek karen");
+  if(q){ capQuad=q; drawQuad(); $("#cropHint").textContent=t("edgeFound"); }
+  else toast(t("edgeNotFound"));
 };
 $("#btnRotate").onclick=async()=>{
   const c=document.createElement("canvas");
@@ -1664,7 +2106,7 @@ async function enterCropSame(){
 }
 window.addEventListener("resize",()=>{ if(navStack[navStack.length-1]==="scr-crop") drawQuad(); });
 $("#btnCropNext").onclick=async()=>{
-  busy(true,"Photo seedhi ho rahi hai (perspective)…");
+  busy(true,t("straightening"));
   await tick();
   try{ warpedCanvas=warpQuad(capCanvas,capQuad); }
   catch(e){ warpedCanvas=capCanvas; }
@@ -1707,7 +2149,7 @@ $("#strengthRange").addEventListener("input",e=>{
 });
 $("#strengthRange").addEventListener("change",()=>renderFilterStrip());
 async function finishPage(){
-  busy(true,"High quality page save ho raha hai…");
+  busy(true,t("savingPage"));
   await tick();
   const out=processFilter(warpedCanvas,selectedFilter,filterStrength);
   const blob=await new Promise(r=>out.toBlob(r,"image/jpeg",0.92));
@@ -1719,7 +2161,7 @@ async function finishPage(){
 }
 $("#btnAddPage").onclick=async()=>{
   const n=await finishPage();
-  toast(`✓ Page ${n} add ho gaya — agla page scan karen`);
+  toast(`✓ ${t("page")} ${n} ${t("pageAdded")}`);
   if(lastSource==="gallery") $("#fileGallery").click();
   else openCamera();
 };
@@ -1732,18 +2174,18 @@ $("#btnFilterDone").onclick=async()=>{
 function renderPages(){
   const wrap=$("#pagesWrap");
   if(!scanPages.length){
-    wrap.innerHTML=`<div class="empty"><div class="big">📄</div><h3>Koi page nahi</h3><p>Add Page dabakar scan karen.</p></div>`;
+    wrap.innerHTML=`<div class="empty"><div class="big">📄</div><h3>${t("noPages")}</h3><p>${t("noPagesSub")}</p></div>`;
     return;
   }
   wrap.innerHTML=scanPages.map((p,i)=>`
     <div class="pagerow">
       <img src="${p.thumb}" alt="">
-      <div class="t">Page ${i+1}<small>${esc((FILTERS.find(f=>f.id===p.filter)||{}).label||"")} · ${fmtSize(p.blob.size)}</small></div>
+      <div class="t">${t("page")} ${i+1}<small>${esc((FILTERS.find(f=>f.id===p.filter)||{}).label||"")} · ${fmtSize(p.blob.size)}</small></div>
       <button class="minibtn" data-up="${i}" ${i===0?"disabled":""}>↑</button>
       <button class="minibtn" data-down="${i}" ${i===scanPages.length-1?"disabled":""}>↓</button>
       <button class="minibtn del" data-del="${i}">🗑</button>
     </div>`).join("")+
-    `<p style="color:var(--muted);font-size:13px;text-align:center">↑ ↓ se tartib badlen · Save par sab pages aik PDF ban jayenge</p>`;
+    `<p style="color:var(--muted);font-size:13px;text-align:center">${t("pagesHint")}</p>`;
   wrap.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.up;
     [scanPages[i-1],scanPages[i]]=[scanPages[i],scanPages[i-1]]; renderPages(); });
   wrap.querySelectorAll("[data-down]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.down;
@@ -1751,9 +2193,9 @@ function renderPages(){
   wrap.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ scanPages.splice(+b.dataset.del,1); renderPages(); });
 }
 $("#btnAddMore").onclick=()=>{
-  openModal(`<h2>Add Page</h2><p class="hint">Agla page kahan se layen?</p>
-    <button class="menuitem" id="addCam"><span class="ic">📷</span>Camera se scan</button>
-    <button class="menuitem" id="addGal"><span class="ic">🖼️</span>Gallery photo par filter</button>`);
+  openModal(`<h2>${t("addPage")}</h2><p class="hint">${t("addPageWhere")}</p>
+    <button class="menuitem" id="addCam"><span class="ic">📷</span>${t("cameraScan")}</button>
+    <button class="menuitem" id="addGal"><span class="ic">🖼️</span>${t("galleryFilter")}</button>`);
   $("#addCam").onclick=()=>{ closeModal(); lastSource="camera"; openCamera(); };
   $("#addGal").onclick=()=>{ closeModal(); lastSource="gallery"; $("#fileGallery").click(); };
 };
@@ -1789,33 +2231,33 @@ async function buildPdf(pages){
   return new Blob(parts,{type:"application/pdf"});
 }
 $("#btnSaveDoc").onclick=()=>{
-  if(!scanPages.length){ toast("Pehle page scan karen"); return; }
+  if(!scanPages.length){ toast(t("scanFirstPage")); return; }
   const defName="Scan "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
-  openModal(`<h2>Save Document</h2><p class="hint">${scanPages.length} page${scanPages.length>1?"s":""} · naam aur category likhen.</p>
-    <div class="field"><label>Name</label><input id="svName" value="${esc(defName)}"></div>
-    <div class="field"><label>Category</label><select id="svCat">${CATEGORIES.map(c=>`<option>${esc(c)}</option>`).join("")}</select></div>
-    <div class="field"><label>Format</label><select id="svFmt">
-      <option value="pdf">PDF${scanPages.length>1?" (sab pages aik file)":""}</option>
-      ${scanPages.length===1?`<option value="jpg">Image (JPG)</option>`:""}
+  openModal(`<h2>${t("saveDocTitle")}</h2><p class="hint">${scanPages.length} ${scanPages.length>1?t("pages"):t("page")} · ${t("saveDocHint")}</p>
+    <div class="field"><label>${t("name")}</label><input id="svName" value="${esc(defName)}"></div>
+    <div class="field"><label>${t("category")}</label><select id="svCat">${CATEGORIES.map(c=>`<option value="${esc(c)}">${esc(catLabel(c))}</option>`).join("")}</select></div>
+    <div class="field"><label>${t("format")}</label><select id="svFmt">
+      <option value="pdf">PDF${scanPages.length>1?" ("+t("allPagesOne")+")":""}</option>
+      ${scanPages.length===1?`<option value="jpg">${t("imageJpg")}</option>`:""}
     </select></div>
-    <div class="actions"><button class="btn" onclick="history.back()">Cancel</button>
-    <button class="btn primary" id="svGo">💾 Save</button></div>`);
+    <div class="actions"><button class="btn" onclick="history.back()">${t("cancel")}</button>
+    <button class="btn primary" id="svGo">${t("saveDocBtn")}</button></div>`);
   $("#svGo").onclick=async()=>{
     const name=$("#svName").value.trim()||defName, cat=$("#svCat").value, fmt=$("#svFmt").value;
-    closeModal(); busy(true,"Document save ho raha hai…");
+    closeModal(); busy(true,t("docSaving"));
     try{
       let blob,type,mime;
       if(fmt==="jpg"){ blob=scanPages[0].blob; type="image"; mime="image/jpeg"; }
       else{ blob=await buildPdf(scanPages); type="pdf"; mime="application/pdf"; }
-      if(!(await checkSpace(blob.size))) throw new Error("Phone storage full hai");
+      if(!(await checkSpace(blob.size))) throw new Error(t("storageFull"));
       await dbPut({id:newId(),name,cat,type,mime,size:blob.size,
         pages:scanPages.length,thumb:scanPages[0].thumb,created:Date.now(),blob});
       const count=scanPages.length; scanPages=[];
       busy(false); await refreshHome();
       navStack=["scr-home"]; history.replaceState({scr:"scr-home"},"");
       showScreen("scr-home",false);
-      toast(`✓ "${name}" save ho gaya (${count} page${count>1?"s":""}, ${fmtSize(blob.size)})`);
-    }catch(e){ busy(false); toast("Save nahi hua: "+e.message); }
+      toast(`✓ "${name}" ${t("savedDoc")} (${count} ${count>1?t("pages"):t("page")}, ${fmtSize(blob.size)})`);
+    }catch(e){ busy(false); toast(t("saveFail")+e.message); }
   };
 };
 
@@ -1836,6 +2278,7 @@ if("serviceWorker" in navigator){
   });
 }
 if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+applyLang(); /* sab functions tayyar honay ke baad language + dashboard */
 </script>
 </body>
 </html>
