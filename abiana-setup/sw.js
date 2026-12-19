@@ -1,5 +1,5 @@
 /* Abiana Manager (Village Setup) service worker — offline, auto-update */
-var CACHE = 'abiana-setup-v1.0';
+var CACHE = 'abiana-setup-v1.1';
 var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

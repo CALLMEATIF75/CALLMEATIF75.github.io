@@ -143,14 +143,14 @@ table.list td.num,table.list th.num{text-align:right;font-weight:800}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION = "v1.0";
+var APP_VERSION = "v1.1";
 /* ================= i18n ================= */
 var LANG = {
 ru:{dash:"Dashboard",bills:"Bills",seasons:"Seasons",reports:"Reports",settings:"Settings",
 setupTitle:"Gaon Setup",setupSub:"Pehli dafa apne gaon ki maloomat likhen, phir ye app aap ke gaon ki ban jayegi.",
 village:"Gaon ka naam (Chak number)",tehsil:"Tehsil",district:"District",zone:"Canal Zone",circle:"Canal Circle",division:"Canal Division",
-numberdar:"Numberdar ka naam",phone:"Phone number",stamp:"Stamp ki tasveer (optional)",pinSet:"Apna PIN code set karein (4 number)",pinAgain:"PIN dobara likhen",
-next:"Aagay",back:"Peeche",finish:"Setup Mukammal Karein",required:"Ye khana lazmi hai",pinMismatch:"PIN match nahi hua, dobara likhen",
+numberdar:"Numberdar ka naam",phone:"Phone number",stamp:"Stamp ki tasveer (optional)",username:"Username",password:"Password",passwordAgain:"Password dobara likhen",loginSet:"Apna username aur password set karein",loginTitle:"Login Karein",loginBtn:"Login",showPassword:"Password dikhayen",currentPassword:"Maujooda password",newPassword:"Naya password (badalna ho to)",usernameReq:"Username kam az kam 3 harf ka ho",passwordReq:"Password kam az kam 6 harf ka ho",passwordMismatch:"Password match nahi hua, dobara likhen",wrongLogin:"Username ya password ghalat hai",changeLogin:"Username / Password Badlen",loginSaved:"Login save ho gaya",keepPasswordHint:"Password khaali chhoren to purana password hi rahega.",
+next:"Aagay",back:"Peeche",finish:"Setup Mukammal Karein",required:"Ye khana lazmi hai",
 totalBills:"Kul Bills",totalAmt:"Kul Rakam",collected:"Wasooli",baqaya:"Baqaya",paidCount:"Paid",unpaidCount:"Unpaid",
 addBill:"Bill Add Karein",importBills:"Excel/CSV se Bills Layen",addSeason:"Season Banayen",search:"Khata, naam ya PSID likhen…",
 all:"Sab",paid:"Paid",partial:"Partial",unpaid:"Unpaid",season:"Season",lastDate:"Last Date",latePct:"Late fee %",
@@ -160,11 +160,11 @@ dupKhata:"Is season mein ye Khata pehle se hai",dupPsid:"Ye PSID pehle se hai",a
 payAdd:"Payment Add Karein",payAmt:"Rakam (Rs)",payDate:"Date",note:"Note (optional)",remaining:"Baqi Rakam",received:"Wasool Shuda",
 printBill:"Bill Print Karein",printReceipt:"Receipt Print Karein",history:"Payment History",noBills:"Abhi koi bill nahi hai. Bill add karein ya Excel/CSV se layen.",
 noSeason:"Abhi koi season nahi hai. Pehle season banayen.",unpaidList:"Unpaid List",paidList:"Paid List",patwari:"Patwari Report",
-allBillsDl:"All Bills Download",backup:"Backup Banayen",restore:"Backup se Wapas Layen",changePin:"PIN Badlen",lock:"Lock Karein",
+allBillsDl:"All Bills Download",backup:"Backup Banayen",restore:"Backup se Wapas Layen",lock:"Lock Karein",
 language:"Language / Zuban",villageInfo:"Gaon ki Maloomat",editSetup:"Setup Tabdeel Karein",dangerZone:"Data Khatam Karein",
 resetWarn:"Tamam data khatam ho jayega. Pehle backup bana lein.",confirmReset:"Haan, sab khatam kar do",
 imported:"bills import ho gaye",skipped:"skip hue (duplicate/ghalti)",importHelp:"Excel ya CSV file choose karein. Columns: Khata, Name, Father Name, Consumer ID, PSID, Kanal, Marla, Amount. Pehli line headings ki ho.",
-template:"Sample CSV Download Karein",enterPin:"Apna PIN likhen",wrongPin:"PIN ghalat hai",welcome:"Assalam-o-Alaikum",
+template:"Sample CSV Download Karein",welcome:"Assalam-o-Alaikum",
 recoveryPct:"Wasooli",ofTotal:"kul rakam ka",recentPays:"Haal ki Payments",noPays:"Abhi koi payment nahi",
 seasonBills:"bills",deleteBillQ:"Ye bill delete kar dein?",deleteSeasonQ:"Ye season aur is ke tamam bills delete kar dein?",
 saved:"Save ho gaya",deleted:"Delete ho gaya",overPay:"Rakam baqi se zyada hai",paySaved:"Payment save ho gayi",
@@ -175,8 +175,8 @@ total:"Kul",sr:"Sr",print:"Print / PDF Save Karein",back2:"Wapas"},
 en:{dash:"Dashboard",bills:"Bills",seasons:"Seasons",reports:"Reports",settings:"Settings",
 setupTitle:"Village Setup",setupSub:"Enter your village details once, then this app becomes your village's app.",
 village:"Village name (Chak number)",tehsil:"Tehsil",district:"District",zone:"Canal Zone",circle:"Canal Circle",division:"Canal Division",
-numberdar:"Numberdar name",phone:"Phone number",stamp:"Stamp image (optional)",pinSet:"Set your PIN code (4 digits)",pinAgain:"Enter PIN again",
-next:"Next",back:"Back",finish:"Finish Setup",required:"This field is required",pinMismatch:"PIN does not match, try again",
+numberdar:"Numberdar name",phone:"Phone number",stamp:"Stamp image (optional)",username:"Username",password:"Password",passwordAgain:"Enter password again",loginSet:"Set your username and password",loginTitle:"Login",loginBtn:"Login",showPassword:"Show password",currentPassword:"Current password",newPassword:"New password (only if changing)",usernameReq:"Username must be at least 3 characters",passwordReq:"Password must be at least 6 characters",passwordMismatch:"Passwords do not match, try again",wrongLogin:"Username or password is incorrect",changeLogin:"Change Username / Password",loginSaved:"Login saved",keepPasswordHint:"Leave password blank to keep the current password.",
+next:"Next",back:"Back",finish:"Finish Setup",required:"This field is required",
 totalBills:"Total Bills",totalAmt:"Total Amount",collected:"Collected",baqaya:"Outstanding",paidCount:"Paid",unpaidCount:"Unpaid",
 addBill:"Add Bill",importBills:"Import Bills from Excel/CSV",addSeason:"Create Season",search:"Type Khata, name or PSID…",
 all:"All",paid:"Paid",partial:"Partial",unpaid:"Unpaid",season:"Season",lastDate:"Last Date",latePct:"Late fee %",
@@ -186,11 +186,11 @@ dupKhata:"This Khata already exists in this season",dupPsid:"This PSID already e
 payAdd:"Add Payment",payAmt:"Amount (Rs)",payDate:"Date",note:"Note (optional)",remaining:"Remaining",received:"Received",
 printBill:"Print Bill",printReceipt:"Print Receipt",history:"Payment History",noBills:"No bills yet. Add a bill or import from Excel/CSV.",
 noSeason:"No season yet. Create a season first.",unpaidList:"Unpaid List",paidList:"Paid List",patwari:"Patwari Report",
-allBillsDl:"All Bills Download",backup:"Create Backup",restore:"Restore from Backup",changePin:"Change PIN",lock:"Lock",
+allBillsDl:"All Bills Download",backup:"Create Backup",restore:"Restore from Backup",lock:"Lock",
 language:"Language / Zuban",villageInfo:"Village Information",editSetup:"Edit Setup",dangerZone:"Delete All Data",
 resetWarn:"All data will be deleted. Create a backup first.",confirmReset:"Yes, delete everything",
 imported:"bills imported",skipped:"skipped (duplicate/error)",importHelp:"Choose an Excel or CSV file. Columns: Khata, Name, Father Name, Consumer ID, PSID, Kanal, Marla, Amount. First row should be headings.",
-template:"Download Sample CSV",enterPin:"Enter your PIN",wrongPin:"Wrong PIN",welcome:"Welcome",
+template:"Download Sample CSV",welcome:"Welcome",
 recoveryPct:"Recovery",ofTotal:"of total amount",recentPays:"Recent Payments",noPays:"No payments yet",
 seasonBills:"bills",deleteBillQ:"Delete this bill?",deleteSeasonQ:"Delete this season and all its bills?",
 saved:"Saved",deleted:"Deleted",overPay:"Amount is more than remaining",paySaved:"Payment saved",
@@ -201,8 +201,8 @@ total:"Total",sr:"Sr",print:"Print / Save PDF",back2:"Back"}
 };
 function t(k){ var l=(S&&S.lang)||"ru"; return (LANG[l]&&LANG[l][k])||LANG.ru[k]||k; }
 /* ================= state / IndexedDB ================= */
-var S = null; /* {settings,seasons,bills,lang,pinHash} */
-function defaultState(){ return {settings:null,seasons:[],bills:[],lang:"ru",pinHash:""}; }
+var S = null; /* {settings,seasons,bills,lang,auth} — auth mein sirf salt+hash, password saaf text mein kabhi nahi */
+function defaultState(){ return {settings:null,seasons:[],bills:[],lang:"ru",auth:null}; }
 var dbp = new Promise(function(res,rej){
   var r = indexedDB.open("abiana-setup-db",1);
   r.onupgradeneeded = function(){ r.result.createObjectStore("kv"); };
@@ -225,6 +225,32 @@ function $(id){ return document.getElementById(id); }
 var toastTimer=null;
 function toast(msg){ var el=$("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){el.classList.remove("show");},2600); }
 async function sha256(txt){ var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt)); return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join(""); }
+function bytesToHex(bytes){ return Array.from(bytes).map(function(b){return b.toString(16).padStart(2,"0");}).join(""); }
+function hexToBytes(hex){ var out=new Uint8Array(hex.length/2); for(var i=0;i<out.length;i++) out[i]=parseInt(hex.substr(i*2,2),16); return out; }
+async function passwordHash(password,saltHex,iterations){
+  var key=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveBits"]);
+  var bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:hexToBytes(saltHex),iterations:iterations},key,256);
+  return bytesToHex(new Uint8Array(bits));
+}
+async function makeAuth(username,password){
+  var salt=bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+  var iterations=150000;
+  return {username:String(username).trim(),salt:salt,iterations:iterations,hash:await passwordHash(password,salt,iterations)};
+}
+async function verifyAuth(username,password){
+  if(!S.auth||!S.auth.hash) return false;
+  if(String(username).trim().toLowerCase()!==String(S.auth.username||"").trim().toLowerCase()) return false;
+  var h=await passwordHash(password,S.auth.salt,S.auth.iterations||150000);
+  return h===S.auth.hash;
+}
+function validateLogin(username,password,password2,requirePassword){
+  if(String(username||"").trim().length<3) return t("usernameReq");
+  if(requirePassword||password){
+    if(String(password||"").length<6) return t("passwordReq");
+    if(password!==password2) return t("passwordMismatch");
+  }
+  return "";
+}
 /* ================= domain ================= */
 function seasonById(id){ return S.seasons.find(function(s){return s.id===id;}); }
 function seasonLabel(s){ return s ? (s.type+" "+s.year) : ""; }
@@ -256,44 +282,81 @@ function go(v){ if(view!==v){ navPush({view:view}); view=v; render(); window.scr
 function openSheet(html){ $("sheet").innerHTML='<div class="grab"></div>'+html; $("overlay").classList.add("open"); navPush({sheet:true}); }
 function closeSheet(fromBack){ $("overlay").classList.remove("open"); $("sheet").innerHTML=""; if(!fromBack){ try{history.back();}catch(e){} } }
 $("overlay").addEventListener("click",function(e){ if(e.target===$("overlay")) closeSheet(); });
-/* ================= lock ================= */
-var pinBuf="", pinMode="unlock", pinFirst="", pinCb=null;
-function showLock(mode,cb){
-  pinMode=mode||"unlock"; pinCb=cb||null; pinBuf=""; pinFirst="";
+/* ================= login (username / password) ================= */
+var authCb=null;
+function authField(id,label,type,autocomplete,value){
+  return '<div class="field" style="text-align:left"><label>'+esc(label)+'</label>'
+    +'<input id="'+id+'" type="'+type+'" autocomplete="'+autocomplete+'" value="'+esc(value||"")+'"></div>';
+}
+function showLogin(mode,cb){
+  authCb=cb||null;
   $("appRoot").style.display="none";
-  var title = pinMode==="set" ? t("pinSet") : pinMode==="confirm" ? t("pinAgain") : t("enterPin");
+  var isSet=mode==="set";
+  var title=isSet?t("loginSet"):t("loginTitle");
   $("lockRoot").innerHTML='<div class="lockwrap"><div class="lockcard"><div class="big">💧</div>'
     +'<h1>Abiana Manager</h1><div class="hint">'+esc(S.settings?S.settings.village:"")+'</div>'
-    +'<div style="font-weight:900;margin-top:14px">'+esc(title)+'</div>'
-    +'<div class="dots" id="pinDots">'+[0,1,2,3].map(function(){return "<i></i>";}).join("")+'</div>'
-    +'<div class="err" id="pinErr"></div>'
+    +'<div style="font-weight:900;margin:16px 0 12px">'+esc(title)+'</div>'
+    +authField("loginUser",t("username"),"text",isSet?"username":"username",isSet&&S.auth?S.auth.username:"")
+    +authField("loginPass",t("password"),"password",isSet?"new-password":"current-password","")
+    +(isSet?authField("loginPass2",t("passwordAgain"),"password","new-password",""):"")
+    +'<label class="hint" style="display:flex;gap:8px;align-items:center;justify-content:flex-start;margin:2px 0 10px"><input id="loginShow" type="checkbox"> '+esc(t("showPassword"))+'</label>'
+    +'<div class="err" id="loginErr"></div>'
+    +'<button class="btn orange block" id="loginBtn">'+esc(isSet?t("save"):t("loginBtn"))+'</button>'
+    +'<div class="hint" style="margin-top:12px">'+esc(t("dataSafe"))+'</div>'
+    +'</div></div>';
+  $("loginShow").onchange=function(){
+    var ty=this.checked?"text":"password";
+    $("loginPass").type=ty; if($("loginPass2")) $("loginPass2").type=ty;
+  };
+  async function submit(){
+    var username=$("loginUser").value, password=$("loginPass").value, err=$("loginErr");
+    err.textContent="";
+    if(isSet){
+      var msg=validateLogin(username,password,$("loginPass2").value,true);
+      if(msg){ err.textContent=msg; return; }
+      S.auth=await makeAuth(username,password); delete S.pinHash; await save();
+      $("lockRoot").innerHTML=""; $("appRoot").style.display="";
+      if(authCb) authCb(); else render();
+    } else {
+      if(await verifyAuth(username,password)){
+        $("lockRoot").innerHTML=""; $("appRoot").style.display=""; render();
+      } else {
+        err.textContent=t("wrongLogin"); $("loginPass").value=""; $("loginPass").focus();
+      }
+    }
+  }
+  $("loginBtn").onclick=submit;
+  $("lockRoot").querySelectorAll("input").forEach(function(inp){
+    inp.addEventListener("keydown",function(e){ if(e.key==="Enter") submit(); });
+  });
+  setTimeout(function(){ var u=$("loginUser"); if(u) u.focus(); },80);
+}
+/* Purani v1.0 wali PIN wali app se aane walon ke liye: pehle purana PIN, phir naya username/password set. */
+var legacyPinBuf="";
+function showLegacyPin(){
+  legacyPinBuf=""; $("appRoot").style.display="none";
+  $("lockRoot").innerHTML='<div class="lockwrap"><div class="lockcard"><div class="big">💧</div>'
+    +'<h1>Abiana Manager</h1><div class="hint">'+esc(S.settings?S.settings.village:"")+'</div>'
+    +'<div style="font-weight:900;margin-top:14px">'+esc(t("loginSet"))+'</div>'
+    +'<div class="hint" style="margin-top:6px">Purana 4 number wala code likhen, phir username/password set karein.</div>'
+    +'<div class="dots" id="legacyDots">'+[0,1,2,3].map(function(){return "<i></i>";}).join("")+'</div>'
+    +'<div class="err" id="legacyErr"></div>'
     +'<div class="keypad">'+[1,2,3,4,5,6,7,8,9,"",0,"⌫"].map(function(k){
         return k===""?"<span></span>":'<button data-k="'+k+'">'+k+"</button>";}).join("")+'</div>'
     +'</div></div>';
+  function dots(){ var d=$("legacyDots"); Array.from(d.children).forEach(function(el,i){ el.classList.toggle("fill",i<legacyPinBuf.length); }); }
   $("lockRoot").querySelectorAll(".keypad button").forEach(function(b){
-    b.onclick=function(){ pinKey(b.getAttribute("data-k")); };
+    b.onclick=async function(){
+      var k=b.getAttribute("data-k");
+      if(k==="⌫"){ legacyPinBuf=legacyPinBuf.slice(0,-1); dots(); return; }
+      if(legacyPinBuf.length>=4) return;
+      legacyPinBuf+=k; dots();
+      if(legacyPinBuf.length<4) return;
+      var h=await sha256("abiana:"+legacyPinBuf); legacyPinBuf="";
+      if(h===S.pinHash){ showLogin("set",function(){ render(); }); }
+      else { $("legacyErr").textContent=t("wrongLogin"); dots(); }
+    };
   });
-}
-function pinDots(){ var d=$("pinDots"); if(!d) return; Array.from(d.children).forEach(function(el,i){ el.classList.toggle("fill",i<pinBuf.length); }); }
-async function pinKey(k){
-  if(k==="⌫"){ pinBuf=pinBuf.slice(0,-1); pinDots(); return; }
-  if(pinBuf.length>=4) return;
-  pinBuf+=k; pinDots();
-  if(pinBuf.length<4) return;
-  var pin=pinBuf; pinBuf="";
-  if(pinMode==="unlock"){
-    var h=await sha256("abiana:"+pin);
-    if(h===S.pinHash){ $("lockRoot").innerHTML=""; $("appRoot").style.display=""; render(); }
-    else { $("pinErr").textContent=t("wrongPin"); pinDots(); }
-  } else if(pinMode==="set"){
-    pinFirst=pin; pinMode="confirm";
-    $("lockRoot").querySelector(".lockcard div[style]").textContent=t("pinAgain"); pinDots();
-  } else if(pinMode==="confirm"){
-    if(pin!==pinFirst){ $("pinErr").textContent=t("pinMismatch"); pinMode="set"; pinFirst=""; pinDots(); return; }
-    S.pinHash=await sha256("abiana:"+pin); await save();
-    $("lockRoot").innerHTML=""; $("appRoot").style.display="";
-    if(pinCb) pinCb(); else render();
-  }
 }
 /* ================= setup wizard ================= */
 var setupStep=0, setupDraft=null;
@@ -322,15 +385,19 @@ function renderSetup(edit){
       +(d.stamp?'<img class="stampPrev" src="'+d.stamp+'">':"")+'</div>'
       +'<div class="hint">'+esc(t("dataSafe"))+"</div>";
   } else {
-    h+="<h2>🔐 PIN</h2><div class='hint'>"+esc(t("pinSet"))+"</div>"
-      +'<div class="field" style="margin-top:12px"><label>PIN (4)</label><input id="f_pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>'
-      +'<div class="field"><label>'+esc(t("pinAgain"))+'</label><input id="f_pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>';
+    h+="<h2>🔐 "+esc(t("loginTitle"))+"</h2><div class='hint'>"+esc(t("loginSet"))+(edit?" "+esc(t("keepPasswordHint")):"")+"</div>"
+      +'<div class="field" style="margin-top:12px"><label>'+esc(t("username"))+' *</label><input id="f_username" type="text" autocomplete="username" value="'+esc(S.auth?S.auth.username:"")+'"></div>'
+      +'<div class="field"><label>'+esc(edit?t("newPassword"):t("password"))+(edit?"":" *")+'</label><input id="f_password" type="password" autocomplete="new-password"></div>'
+      +'<div class="field"><label>'+esc(t("passwordAgain"))+'</label><input id="f_password2" type="password" autocomplete="new-password"></div>'
+      +'<label class="hint" style="display:flex;gap:8px;align-items:center;margin:2px 0 10px"><input id="f_showpass" type="checkbox"> '+esc(t("showPassword"))+'</label>';
   }
   h+='<div class="err" id="setupErr"></div><div style="display:flex;gap:10px;margin-top:6px">'
     +(setupStep>0?'<button class="btn ghost" id="setupBack" style="flex:1">'+esc(t("back"))+"</button>":"")
     +'<button class="btn orange" id="setupNext" style="flex:2">'+esc(setupStep<2?t("next"):t("finish"))+"</button></div></div>"
     +'<div class="card"><div class="hint">'+esc(t("installHint"))+"</div></div>";
   $("main").innerHTML=h;
+  var showPass=$("f_showpass");
+  if(showPass) showPass.onchange=function(){ var ty=this.checked?"text":"password"; $("f_password").type=ty; $("f_password2").type=ty; };
   var stampIn=$("f_stamp");
   if(stampIn) stampIn.onchange=function(){ readImage(stampIn.files[0],function(data){ setupDraft.stamp=data; renderSetup(edit); }); };
   if($("setupBack")) $("setupBack").onclick=function(){ collectSetup(); setupStep--; renderSetup(edit); };
@@ -340,12 +407,12 @@ function renderSetup(edit){
     if(setupStep===0&&!setupDraft.village.trim()){ err.textContent=t("required")+": "+t("village"); return; }
     if(setupStep===1&&!setupDraft.numberdar.trim()){ err.textContent=t("required")+": "+t("numberdar"); return; }
     if(setupStep<2){ setupStep++; renderSetup(edit); return; }
-    var p1=$("f_pin").value.trim(), p2=$("f_pin2").value.trim();
-    if(!edit||p1){
-      if(!/^\d{4}$/.test(p1)){ err.textContent=t("pinSet"); return; }
-      if(p1!==p2){ err.textContent=t("pinMismatch"); return; }
-      S.pinHash=await sha256("abiana:"+p1);
-    }
+    var username=$("f_username").value, p1=$("f_password").value, p2=$("f_password2").value;
+    var loginMsg=validateLogin(username,p1,p2,!edit||!S.auth);
+    if(loginMsg){ err.textContent=loginMsg; return; }
+    if(p1){ S.auth=await makeAuth(username,p1); }
+    else if(S.auth){ S.auth.username=String(username).trim(); }
+    delete S.pinHash;
     S.settings=setupDraft; await save();
     $("bottomNav").style.display="";
     toast(t("saved")); view="dash"; render();
@@ -803,7 +870,7 @@ function renderSettings(){
     +'<button class="btn ghost" id="restoreBtn">⬆️ '+esc(t("restore"))+'</button>'
     +'<input type="file" id="restoreFile" accept=".json,application/json" style="display:none"></div></div>'
     +'<div class="card"><div style="display:grid;gap:10px">'
-    +'<button class="btn ghost" id="pinBtn">🔐 '+esc(t("changePin"))+'</button>'
+    +'<button class="btn ghost" id="loginBtn2">🔐 '+esc(t("changeLogin"))+'</button>'
     +'<button class="btn ghost" id="lockBtn">🔒 '+esc(t("lock"))+'</button>'
     +'<button class="btn danger" id="resetBtn">🗑 '+esc(t("dangerZone"))+"</button></div>"
     +'<div class="hint" style="margin-top:10px;text-align:center">Abiana Manager '+APP_VERSION+"</div></div>";
@@ -814,7 +881,8 @@ function renderSettings(){
   });
   $("backupBtn").onclick=function(){
     var name="abiana-backup-"+String(s.village).replace(/[^a-z0-9]+/gi,"-")+"-"+todayIso()+".json";
-    downloadFile(name,JSON.stringify({app:"abiana-setup",version:1,state:S},null,1),"application/json");
+    var backupState=JSON.parse(JSON.stringify(S)); delete backupState.auth; delete backupState.pinHash;
+    downloadFile(name,JSON.stringify({app:"abiana-setup",version:2,state:backupState},null,1),"application/json");
   };
   $("restoreBtn").onclick=function(){ $("restoreFile").click(); };
   $("restoreFile").onchange=async function(){
@@ -824,11 +892,33 @@ function renderSettings(){
       var st=data.state||data;
       if(!st||!Array.isArray(st.bills)||!Array.isArray(st.seasons)) throw new Error("Backup file theek nahi");
       if(!confirm(t("restore")+"?")) return;
-      S=Object.assign(defaultState(),st); await save(); toast(t("saved")); view="dash"; render();
+      var currentAuth=S.auth||null;
+      S=Object.assign(defaultState(),st);
+      S.auth=currentAuth; delete S.pinHash;
+      await save(); toast(t("saved")); view="dash"; render();
     }catch(e){ toast(String(e.message||e)); }
   };
-  $("pinBtn").onclick=function(){ showLock("set",function(){ toast(t("saved")); render(); }); };
-  $("lockBtn").onclick=function(){ showLock("unlock"); };
+  $("loginBtn2").onclick=function(){
+    openSheet("<h2>🔐 "+esc(t("changeLogin"))+"</h2>"
+      +'<div class="field"><label>'+esc(t("currentPassword"))+' *</label><input id="c_current" type="password" autocomplete="current-password"></div>'
+      +'<div class="field"><label>'+esc(t("username"))+' *</label><input id="c_username" type="text" autocomplete="username" value="'+esc(S.auth?S.auth.username:"")+'"></div>'
+      +'<div class="field"><label>'+esc(t("newPassword"))+'</label><input id="c_password" type="password" autocomplete="new-password"></div>'
+      +'<div class="field"><label>'+esc(t("passwordAgain"))+'</label><input id="c_password2" type="password" autocomplete="new-password"></div>'
+      +'<label class="hint" style="display:flex;gap:8px;align-items:center;margin:2px 0 10px"><input id="c_showpass" type="checkbox"> '+esc(t("showPassword"))+'</label>'
+      +'<div class="hint">'+esc(t("keepPasswordHint"))+'</div><div class="err" id="c_err"></div>'
+      +'<button class="btn orange block" id="c_save">'+esc(t("save"))+'</button>');
+    $("c_showpass").onchange=function(){ var ty=this.checked?"text":"password"; $("c_current").type=ty; $("c_password").type=ty; $("c_password2").type=ty; };
+    $("c_save").onclick=async function(){
+      var err=$("c_err"); err.textContent="";
+      if(!S.auth||!(await verifyAuth(S.auth.username,$("c_current").value))){ err.textContent=t("wrongLogin"); return; }
+      var username=$("c_username").value, p1=$("c_password").value, p2=$("c_password2").value;
+      var msg=validateLogin(username,p1,p2,false);
+      if(msg){ err.textContent=msg; return; }
+      if(p1){ S.auth=await makeAuth(username,p1); } else { S.auth.username=String(username).trim(); }
+      delete S.pinHash; await save(); closeSheet(); toast(t("loginSaved")); render();
+    };
+  };
+  $("lockBtn").onclick=function(){ showLogin("unlock"); };
   $("resetBtn").onclick=async function(){
     if(!confirm(t("resetWarn"))) return;
     if(!confirm(t("confirmReset"))) return;
@@ -1017,8 +1107,9 @@ async function init(){
   S=saved?Object.assign(defaultState(),saved):defaultState();
   
   if(!S.settings){ startSetup(false); return; }
-  if(!S.pinHash){ showLock("set",function(){ render(); }); return; }
-  showLock("unlock"); return;
+  if(S.auth&&S.auth.hash){ showLogin("unlock"); return; }
+  if(S.pinHash){ showLegacyPin(); return; }
+  showLogin("set",function(){ render(); }); return;
   $("appRoot").style.display=""; render();
 }
 if("serviceWorker" in navigator){
