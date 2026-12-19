@@ -143,7 +143,7 @@ table.list td.num,table.list th.num{text-align:right;font-weight:800}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION = "v1.1";
+var APP_VERSION = "v1.2";
 /* ================= i18n ================= */
 var LANG = {
 ru:{dash:"Dashboard",bills:"Bills",seasons:"Seasons",reports:"Reports",settings:"Settings",
@@ -255,7 +255,7 @@ function validateLogin(username,password,password2,requirePassword){
 function seasonById(id){ return S.seasons.find(function(s){return s.id===id;}); }
 function seasonLabel(s){ return s ? (s.type+" "+s.year) : ""; }
 function billsOf(sid){ return S.bills.filter(function(b){return !sid||sid==="all"||b.seasonId===sid;}).sort(function(a,b){return (a.khata-b.khata)||String(a.name).localeCompare(String(b.name));}); }
-function lateFeeOf(b){ var s=seasonById(b.seasonId); var pct=s?Number(s.latePct||10):10; return Math.round(b.amount*pct/100); }
+function lateFeeOf(b){ var s=seasonById(b.seasonId); var pct=s?Number(s.latePct||10):10; return Math.ceil(b.amount*pct/100); }
 function afterDueOf(b){ return b.amount+lateFeeOf(b); }
 function paidOf(b){ return (b.pays||[]).reduce(function(x,p){return x+Number(p.amount||0);},0); }
 function effOf(b){ /* payable: after-due total once late, else amount; simple: amount until last date passes */
