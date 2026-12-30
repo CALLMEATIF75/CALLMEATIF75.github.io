@@ -15,7 +15,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 h1{font-size:19px;margin:0;font-weight:700}
 #installBtn{background:#ffb020;color:#1a1200;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer}
 main{flex:1;display:flex;flex-direction:column;padding:0 12px;min-height:0}
-#viewWrap{position:relative;flex:1;background:#000;border-radius:18px;overflow:hidden;min-height:300px}
+#viewWrap{position:relative;flex:1;background:linear-gradient(180deg,#7dd3fc 0%,#bae6fd 35%,#e0f2fe 55%,#334155 56%,#1e293b 100%);border-radius:18px;overflow:hidden;min-height:300px}
 canvas#view{width:100%;height:100%;display:block;object-fit:cover;touch-action:none}
 #centerStart{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;background:#ffb020;color:#1a1200;border:0;border-radius:999px;padding:16px 34px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.45)}
 #recBadge{position:absolute;top:12px;right:12px;background:rgba(120,0,0,.85);padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;display:none}
@@ -50,7 +50,13 @@ body.fs #exitFs{display:block}
 <main>
   <div id="viewWrap">
     <canvas id="view"></canvas>
-    <button id="centerStart">Start Camera</button>
+    <div id="startArt" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px">
+<img src="icon.svg" width="92" height="92" style="border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.35)">
+<div style="font-size:34px;font-weight:800;color:#0b1220">ClearFog</div>
+<div style="color:#334155;font-size:16px;max-width:300px">See clearer through fog and darkness — live camera, photo and video.</div>
+<div style="font-size:44px">🌫️ 🚗 🏍️</div>
+</div>
+<button id="centerStart" style="top:auto;bottom:12%">Start Camera</button>
     <div id="recBadge">● REC <span id="recTime">0:00</span></div>
   </div>
   <div class="controls">
@@ -81,7 +87,7 @@ async function startCamera(){
     video.srcObject=stream;
     await video.play();
     const scale=Math.min(1,1280/(video.videoWidth||1280));canvas.width=Math.round((video.videoWidth||1280)*scale);canvas.height=Math.round((video.videoHeight||720)*scale);
-    $('centerStart').style.display='none';
+    $('centerStart').style.display='none';const sa=$('startArt');if(sa)sa.style.display='none';
     $('photoBtn').disabled=false;
     $('recordBtn').disabled=false;$('nightBtn').disabled=false;
     setMsg('Live HD '+(video.videoWidth||'')+'×'+(video.videoHeight||'')+(zoomCaps?' • hardware zoom ready':'')+' — pinch to zoom.');
@@ -105,6 +111,8 @@ let lastDraw=0;function draw(t){
   raf=requestAnimationFrame(draw);
 }
 async function saveToGallery(blob,name){
+  name=name.replace(/\.(jpg|mp4|webm)$/,'-'+Date.now()+ '.$1').replace(' ','');
+  if(window.showSaveFilePicker){try{const h=await showSaveFilePicker({suggestedName:name,types:[{accept:{[blob.type]:['.'+name.split('.').pop()]}}]});const w=await h.createWritable();await w.write(blob);await w.close();setMsg('Saved.');return;}catch(e){if(e.name==='AbortError'){setMsg('Save cancelled.');return;}}}
   const file=new File([blob],name,{type:blob.type});
   if(navigator.canShare&&navigator.canShare({files:[file]})){
     try{await navigator.share({files:[file],title:name});setMsg('Choose Save / Gallery to keep it in your gallery.');return;}
