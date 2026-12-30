@@ -30,6 +30,16 @@ button.action.primary{background:#ffb020;color:#1a1200}
 button.action:disabled{opacity:.45}
 button.action.recording{background:#dc2626;color:#fff}
 #msg{min-height:20px;text-align:center;color:#94a3b8;font-size:13px;margin-top:10px}
+
+body.fs header{display:none}
+body.fs main{padding:0}
+body.fs #viewWrap{border-radius:0}
+body.fs .controls{position:fixed;left:0;right:0;bottom:0;z-index:10;background:linear-gradient(transparent,rgba(0,0,0,.75));padding:26px 14px calc(10px + env(safe-area-inset-bottom))}
+body.fs .sliderRow{margin-bottom:8px}
+body.fs button.action{padding:10px 8px;font-size:14px}
+body.fs #msg{display:none}
+#exitFs{display:none;position:fixed;top:14px;right:14px;z-index:20;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+body.fs #exitFs{display:block}
 </style>
 </head>
 <body>
@@ -56,6 +66,7 @@ button.action.recording{background:#dc2626;color:#fff}
     <div id="msg"></div>
   </div>
 </main>
+<button id="exitFs">✕ Exit</button>
 <video id="cam" playsinline muted hidden></video>
 <script>
 const $=id=>document.getElementById(id);
@@ -150,10 +161,14 @@ $('installBtn').addEventListener('click',async()=>{
   installPrompt=null;$('installBtn').hidden=true;
 });
 window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;setMsg('App installed.');});
-$('fsBtn').addEventListener('click',()=>{
-  if(document.fullscreenElement){document.exitFullscreen();}
-  else{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
-});
+function setFs(on){
+  document.body.classList.toggle('fs',on);
+  if(on){const el=document.getElementById('viewWrap');const r=el.requestFullscreen||el.webkitRequestFullscreen;if(r)r.call(el).catch&&r.call(el).catch(()=>{});}
+  else if(document.fullscreenElement){document.exitFullscreen();}
+}
+$('fsBtn').addEventListener('click',()=>setFs(true));
+$('exitFs').addEventListener('click',()=>setFs(false));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('fs');});
 async function setZoom(z){
   const maxZ=zoomCaps?Math.min(10,zoomCaps.max||10):6;
   zoom=Math.min(maxZ,Math.max(1,z));
