@@ -51,6 +51,7 @@ button.action.recording{background:#dc2626;color:#fff}
     <div class="btnRow">
       <button class="action" id="photoBtn" disabled>📷 Photo</button>
       <button class="action" id="recordBtn" disabled>● Record</button>
+      <button class="action" id="nightBtn" disabled>🌙 Night</button>
     </div>
     <div id="msg"></div>
   </div>
@@ -59,7 +60,7 @@ button.action.recording{background:#dc2626;color:#fff}
 <script>
 const $=id=>document.getElementById(id);
 const video=$('cam'),canvas=$('view'),ctx=canvas.getContext('2d');
-let stream=null,raf=null,recorder=null,chunks=[],recStart=0,recTimer=null,locText='',zoom=1,track=null,zoomCaps=null,hwZoom=1;
+let stream=null,raf=null,recorder=null,chunks=[],recStart=0,recTimer=null,locText='',zoom=1,track=null,zoomCaps=null,hwZoom=1,night=false,torchOn=false;
 function setMsg(t){$('msg').textContent=t||'';}
 async function startCamera(){
   try{
@@ -72,7 +73,7 @@ async function startCamera(){
     canvas.height=video.videoHeight||720;
     $('centerStart').style.display='none';
     $('photoBtn').disabled=false;
-    $('recordBtn').disabled=false;
+    $('recordBtn').disabled=false;$('nightBtn').disabled=false;
     setMsg('Live HD '+(video.videoWidth||'')+'×'+(video.videoHeight||'')+(zoomCaps?' • hardware zoom ready':'')+' — pinch to zoom.');
     if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{locText=p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5);},()=>{},{enableHighAccuracy:true,timeout:8000});}
     draw();
@@ -85,7 +86,7 @@ function draw(){
   const s=+$('fog').value/100;
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   const zSharp=Math.min(0.35,(zoom-1)*0.08);
-  ctx.filter=`contrast(${1+s*0.5+zSharp}) saturate(${1+s*0.4}) brightness(${1-s*0.05})`;
+  ctx.filter=night?`brightness(1.9) contrast(${1.05+s*0.35+zSharp}) saturate(${1.15+s*0.3})`:`contrast(${1+s*0.5+zSharp}) saturate(${1+s*0.4}) brightness(${1-s*0.05})`;
   const vw=video.videoWidth||canvas.width,vh=video.videoHeight||canvas.height;
   const dz=zoomCaps?1:zoom;const sw=vw/dz,sh=vh/dz;
   ctx.drawImage(video,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,canvas.width,canvas.height);
@@ -162,6 +163,21 @@ async function setZoom(z){
   }
   setMsg('Zoom '+zoom.toFixed(1)+'×'+(zoomCaps?' (hardware)':''));
 }
+$('nightBtn').addEventListener('click',async()=>{
+  night=!night;
+  $('nightBtn').textContent=night?'☀️ Day':'🌙 Night';
+  $('nightBtn').classList.toggle('primary',night);
+  if(track){
+    try{const caps=track.getCapabilities?track.getCapabilities():{};
+      const adv={};
+      if(caps.torch)adv.torch=night;
+      if(caps.exposureCompensation)adv.exposureCompensation=night?caps.exposureCompensation.max:0;
+      if(Object.keys(adv).length)await track.applyConstraints({advanced:[adv]});
+      torchOn=!!adv.torch;
+    }catch(e){}
+  }
+  setMsg(night?('Night mode on'+(torchOn?' + torch':'')+' — brightness boosted.'):'Night mode off.');
+});
 // Pinch to zoom — only the camera view, never the page
 let pinchDist=0;
 const viewWrap=document.getElementById('viewWrap');
