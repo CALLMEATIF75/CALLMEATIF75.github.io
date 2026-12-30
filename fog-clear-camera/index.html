@@ -59,7 +59,7 @@ button.action.recording{background:#dc2626;color:#fff}
 <script>
 const $=id=>document.getElementById(id);
 const video=$('cam'),canvas=$('view'),ctx=canvas.getContext('2d');
-let stream=null,raf=null,recorder=null,chunks=[],recStart=0,recTimer=null;
+let stream=null,raf=null,recorder=null,chunks=[],recStart=0,recTimer=null,locText='';
 function setMsg(t){$('msg').textContent=t||'';}
 async function startCamera(){
   try{
@@ -72,6 +72,7 @@ async function startCamera(){
     $('photoBtn').disabled=false;
     $('recordBtn').disabled=false;
     setMsg('Live — move the Fog Clear slider to adjust.');
+    if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{locText=p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5);},()=>{},{enableHighAccuracy:true,timeout:8000});}
     draw();
   }catch(e){
     setMsg('Camera could not start. Please allow camera permission and try again.');
@@ -85,14 +86,29 @@ function draw(){
   ctx.filter='none';
   raf=requestAnimationFrame(draw);
 }
-function download(blob,name){
+async function saveToGallery(blob,name){
+  const file=new File([blob],name,{type:blob.type});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:name});setMsg('Choose Save / Gallery to keep it in your gallery.');return;}
+    catch(e){if(e.name==='AbortError'){setMsg('Save cancelled.');return;}}
+  }
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=name;a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  setMsg('Saved to Downloads. Open it and move it to your gallery.');
 }
 $('centerStart').addEventListener('click',startCamera);
 $('photoBtn').addEventListener('click',()=>{
-  canvas.toBlob(b=>{if(b){download(b,'fog-clear-photo.jpg');setMsg('Photo saved.');}},'image/jpeg',0.92);
+  const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;
+  const octx=out.getContext('2d');octx.drawImage(canvas,0,0);
+  const stamp=new Date().toLocaleString()+(locText?'  •  '+locText:'');
+  const fs=Math.max(22,Math.round(canvas.width*0.028));
+  octx.font='600 '+fs+'px system-ui,sans-serif';
+  const tw=octx.measureText(stamp).width;
+  octx.fillStyle='rgba(0,0,0,.55)';
+  octx.fillRect(16,canvas.height-fs-34,tw+28,fs+20);
+  octx.fillStyle='#fff';octx.fillText(stamp,30,canvas.height-24);
+  out.toBlob(b=>{if(b)saveToGallery(b,'fog-clear-photo.jpg');},'image/jpeg',0.92);
 });
 $('recordBtn').addEventListener('click',()=>{
   if(recorder&&recorder.state==='recording'){recorder.stop();return;}
@@ -106,8 +122,7 @@ $('recordBtn').addEventListener('click',()=>{
     $('recBadge').classList.remove('on');
     $('recordBtn').textContent='● Record';
     $('recordBtn').classList.remove('recording');
-    download(new Blob(chunks,{type:mime}),'fog-clear-video.'+(mime.includes('mp4')?'mp4':'webm'));
-    setMsg('Video saved.');
+    saveToGallery(new Blob(chunks,{type:mime}),'fog-clear-video.'+(mime.includes('mp4')?'mp4':'webm'));
   };
   recorder.start();
   recStart=Date.now();
