@@ -163,7 +163,7 @@ $('installBtn').addEventListener('click',async()=>{
 window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;setMsg('App installed.');});
 function setFs(on){
   document.body.classList.toggle('fs',on);
-  if(on){const el=document.getElementById('viewWrap');const r=el.requestFullscreen||el.webkitRequestFullscreen;if(r)r.call(el).catch&&r.call(el).catch(()=>{});}
+  if(on){const el=document.documentElement;const r=el.requestFullscreen||el.webkitRequestFullscreen;if(r)r.call(el).catch&&r.call(el).catch(()=>{});}
   else if(document.fullscreenElement){document.exitFullscreen();}
 }
 $('fsBtn').addEventListener('click',()=>setFs(true));
