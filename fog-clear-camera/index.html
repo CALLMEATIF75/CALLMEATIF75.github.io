@@ -59,11 +59,13 @@ button.action.recording{background:#dc2626;color:#fff}
 <script>
 const $=id=>document.getElementById(id);
 const video=$('cam'),canvas=$('view'),ctx=canvas.getContext('2d');
-let stream=null,raf=null,recorder=null,chunks=[],recStart=0,recTimer=null,locText='',zoom=1;
+let stream=null,raf=null,recorder=null,chunks=[],recStart=0,recTimer=null,locText='',zoom=1,track=null,zoomCaps=null,hwZoom=1;
 function setMsg(t){$('msg').textContent=t||'';}
 async function startCamera(){
   try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}},audio:false});
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160},frameRate:{ideal:30,max:60}},audio:false});
+    track=stream.getVideoTracks()[0];
+    try{const caps=track.getCapabilities?track.getCapabilities():{};if(caps.zoom){zoomCaps=caps.zoom;hwZoom=zoomCaps.min||1;}}catch(e){}
     video.srcObject=stream;
     await video.play();
     canvas.width=video.videoWidth||1280;
@@ -71,7 +73,7 @@ async function startCamera(){
     $('centerStart').style.display='none';
     $('photoBtn').disabled=false;
     $('recordBtn').disabled=false;
-    setMsg('Live — move the Fog Clear slider to adjust.');
+    setMsg('Live HD '+(video.videoWidth||'')+'×'+(video.videoHeight||'')+(zoomCaps?' • hardware zoom ready':'')+' — pinch to zoom.');
     if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{locText=p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5);},()=>{},{enableHighAccuracy:true,timeout:8000});}
     draw();
   }catch(e){
@@ -81,9 +83,11 @@ async function startCamera(){
 function draw(){
   if(!stream)return;
   const s=+$('fog').value/100;
-  ctx.filter=`contrast(${1+s*0.55}) saturate(${1+s*0.45}) brightness(${1-s*0.06})`;
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  const zSharp=Math.min(0.35,(zoom-1)*0.08);
+  ctx.filter=`contrast(${1+s*0.5+zSharp}) saturate(${1+s*0.4}) brightness(${1-s*0.05})`;
   const vw=video.videoWidth||canvas.width,vh=video.videoHeight||canvas.height;
-  const sw=vw/zoom,sh=vh/zoom;
+  const dz=zoomCaps?1:zoom;const sw=vw/dz,sh=vh/dz;
   ctx.drawImage(video,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,canvas.width,canvas.height);
   ctx.filter='none';
   raf=requestAnimationFrame(draw);
@@ -110,14 +114,14 @@ $('photoBtn').addEventListener('click',()=>{
   octx.fillStyle='rgba(0,0,0,.55)';
   octx.fillRect(16,canvas.height-fs-34,tw+28,fs+20);
   octx.fillStyle='#fff';octx.fillText(stamp,30,canvas.height-24);
-  out.toBlob(b=>{if(b)saveToGallery(b,'clearfog-photo.jpg');},'image/jpeg',0.92);
+  out.toBlob(b=>{if(b)saveToGallery(b,'clearfog-photo.jpg');},'image/jpeg',0.97);
 });
 $('recordBtn').addEventListener('click',()=>{
   if(recorder&&recorder.state==='recording'){recorder.stop();return;}
   const mime=['video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
   if(!mime){setMsg('Video recording is not supported on this phone.');return;}
   chunks=[];
-  recorder=new MediaRecorder(canvas.captureStream(30),{mimeType:mime,videoBitsPerSecond:8000000});
+  recorder=new MediaRecorder(canvas.captureStream(30),{mimeType:mime,videoBitsPerSecond:20000000});
   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
   recorder.onstop=()=>{
     clearInterval(recTimer);
@@ -149,6 +153,15 @@ $('fsBtn').addEventListener('click',()=>{
   if(document.fullscreenElement){document.exitFullscreen();}
   else{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
 });
+async function setZoom(z){
+  const maxZ=zoomCaps?Math.min(10,zoomCaps.max||10):6;
+  zoom=Math.min(maxZ,Math.max(1,z));
+  if(zoomCaps&&track){
+    hwZoom=Math.min(zoomCaps.max,Math.max(zoomCaps.min||1,zoom));
+    try{await track.applyConstraints({advanced:[{zoom:hwZoom}]});}catch(e){}
+  }
+  setMsg('Zoom '+zoom.toFixed(1)+'×'+(zoomCaps?' (hardware)':''));
+}
 // Pinch to zoom — only the camera view, never the page
 let pinchDist=0;
 const viewWrap=document.getElementById('viewWrap');
@@ -156,7 +169,7 @@ viewWrap.addEventListener('touchmove',e=>{
   if(e.touches.length===2){
     e.preventDefault();
     const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-    if(pinchDist>0){zoom=Math.min(4,Math.max(1,zoom*d/pinchDist));}
+    if(pinchDist>0){setZoom(zoom*d/pinchDist);}
     pinchDist=d;
   }
 },{passive:false});
@@ -164,10 +177,11 @@ viewWrap.addEventListener('touchend',()=>{pinchDist=0;});
 let lastTap=0;
 viewWrap.addEventListener('touchend',e=>{
   const now=Date.now();
-  if(now-lastTap<300){zoom=1;setMsg('Zoom reset.');}
+  if(now-lastTap<300){setZoom(1);setMsg('Zoom reset.');}
   lastTap=now;
 });
 document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
 </body>
