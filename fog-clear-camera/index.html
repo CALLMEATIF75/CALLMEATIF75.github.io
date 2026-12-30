@@ -3,99 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
-<meta name="description" content="ClearFog — a simple camera that makes foggy views clearer.">
+<meta name="theme-color" content="#070D18">
+<meta name="description" content="ClearFog — See the Road. Beyond the Fog. Advanced road visibility camera.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>ClearFog</title>
+<title>ClearFog — See the Road. Beyond the Fog.</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b1220;color:#fff;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
-h1{font-size:19px;margin:0;font-weight:700}
-#installBtn{background:#ffb020;color:#1a1200;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer}
-main{flex:1;display:flex;flex-direction:column;padding:0 12px;min-height:0}
-#viewWrap{position:relative;flex:1;background:linear-gradient(180deg,#7dd3fc 0%,#bae6fd 35%,#e0f2fe 55%,#334155 56%,#1e293b 100%);border-radius:18px;overflow:hidden;min-height:300px}
+:root{--bg:#070D18;--bg2:#0D1929;--card:#111F31;--elev:#17283B;--cyan:#00D5E8;--blue:#38BDF8;--glow:rgba(0,213,232,.16);--ok:#22C55E;--warn:#F5A623;--danger:#F04452;--text:#F8FAFC;--muted:#94A3B8;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(0,213,232,.10),transparent 60%),var(--bg);color:var(--text);display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px calc(10px);max-width:1200px;width:100%;margin:0 auto}
+.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,var(--elev),var(--bg2));border:1px solid rgba(0,213,232,.35);display:grid;place-items:center;box-shadow:0 0 24px var(--glow);flex:none}
+.brand h1{font-size:20px;margin:0;letter-spacing:.2px;line-height:1.05}
+.brand p{margin:2px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:.4px}
+.spacer{flex:1}
+.iconBtn{background:var(--card);color:var(--text);border:1px solid rgba(148,163,184,.18);border-radius:999px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:transform .15s,border-color .15s}
+.iconBtn:active{transform:scale(.96)}
+#installBtn{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#03222a;border:0;font-weight:800;box-shadow:0 6px 22px var(--glow)}
+main{flex:1;display:flex;flex-direction:column;padding:2px 14px 0;min-height:0;max-width:1200px;width:100%;margin:0 auto}
+#viewWrap{position:relative;flex:1;min-height:280px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#0D1929,#070D18);border:1px solid rgba(0,213,232,.35);box-shadow:0 0 0 1px rgba(0,213,232,.08),0 18px 50px rgba(0,0,0,.55),0 0 34px var(--glow)}
 canvas#view{width:100%;height:100%;display:block;object-fit:cover;touch-action:none}
-#centerStart{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;background:#ffb020;color:#1a1200;border:0;border-radius:999px;padding:16px 34px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.45)}
-#recBadge{position:absolute;top:12px;right:12px;background:rgba(120,0,0,.85);padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;display:none}
-#recBadge.on{display:block}
-.controls{padding:14px 4px calc(14px + env(safe-area-inset-bottom))}
-.sliderRow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.sliderRow label{font-size:14px;font-weight:600;white-space:nowrap}
-input[type=range]{flex:1;accent-color:#ffb020;height:32px}
-.btnRow{display:flex;gap:10px}
-button.action{flex:1;border:0;border-radius:14px;padding:15px 8px;font-size:16px;font-weight:700;cursor:pointer;background:#1e293b;color:#fff}
-button.action.primary{background:#ffb020;color:#1a1200}
-button.action:disabled{opacity:.45}
-button.action.recording{background:#dc2626;color:#fff}
-#msg{min-height:20px;text-align:center;color:#94a3b8;font-size:13px;margin-top:10px}
-
-body.fs header{display:none}
-body.fs main{padding:0}
-body.fs #viewWrap{border-radius:0}
-body.fs .controls{position:fixed;left:0;right:0;bottom:0;z-index:10;background:linear-gradient(transparent,rgba(0,0,0,.75));padding:26px 14px calc(10px + env(safe-area-inset-bottom))}
-body.fs .sliderRow{margin-bottom:8px}
-body.fs button.action{padding:10px 8px;font-size:14px}
-body.fs #msg{display:none}
-#exitFs{display:none;position:fixed;top:14px;right:14px;z-index:20;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+#startArt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:26px;background:radial-gradient(600px 340px at 50% 30%,rgba(0,213,232,.14),transparent 65%),linear-gradient(180deg,rgba(13,25,41,.4),rgba(7,13,24,.85))}
+#startArt .big{font-size:30px;font-weight:800;letter-spacing:.3px}
+#startArt .tag{color:var(--cyan);font-weight:700;font-size:14px;letter-spacing:1.6px;text-transform:uppercase}
+#startArt .sub{color:var(--muted);font-size:14px;max-width:320px;line-height:1.5}
+.scan{position:absolute;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 18px var(--cyan);opacity:.75;animation:scan 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes scan{0%,100%{top:16%}50%{top:82%}}
+#centerStart{position:relative;z-index:4;margin-top:8px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#03222a;border:0;border-radius:999px;padding:16px 38px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 10px 32px rgba(0,213,232,.35);transition:transform .15s}
+#centerStart:active{transform:scale(.96)}
+.badge{position:absolute;top:12px;z-index:5;display:none;align-items:center;gap:7px;background:rgba(7,13,24,.72);backdrop-filter:blur(8px);border:1px solid rgba(148,163,184,.25);padding:6px 12px;border-radius:999px;font-weight:700;font-size:12.5px;letter-spacing:.6px}
+#liveBadge{left:12px}#liveBadge.on{display:inline-flex}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+#recBadge{right:12px;color:#fff}#recBadge.on{display:inline-flex}
+#recBadge .dot{background:var(--danger);box-shadow:0 0 10px var(--danger);animation:pulse 1.1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+#enhBadge{left:12px;top:auto;bottom:12px;color:var(--cyan);border-color:rgba(0,213,232,.4)}
+#enhBadge.on{display:inline-flex}
+#zoomBadge{right:12px;top:auto;bottom:12px}
+#zoomBadge.on{display:inline-flex}
+.panel{padding:14px 2px calc(14px + env(safe-area-inset-bottom))}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.preset{background:var(--card);border:1px solid rgba(148,163,184,.16);color:var(--text);border-radius:15px;padding:11px 8px;cursor:pointer;text-align:center;transition:all .18s;font-family:inherit}
+.preset b{display:block;font-size:13px;letter-spacing:1.1px}
+.preset span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.preset svg{margin-bottom:5px;color:var(--muted)}
+.preset.active{border-color:var(--cyan);background:linear-gradient(160deg,rgba(0,213,232,.16),var(--card));box-shadow:0 0 20px var(--glow)}
+.preset.active svg,.preset.active b{color:var(--cyan)}
+.sliderHead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.sliderHead label{font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+#fogVal{font-size:24px;font-weight:800;color:var(--cyan)}
+.sliderLabels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:1px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--cyan) var(--fill,55%),var(--elev) var(--fill,55%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:3px solid var(--cyan);box-shadow:0 0 16px rgba(0,213,232,.55)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--elev)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--cyan)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--cyan)}
+.btnRow{display:flex;gap:10px;margin-top:12px}
+button.action{flex:1;border:1px solid rgba(148,163,184,.18);border-radius:16px;padding:14px 8px;font-size:15px;font-weight:700;cursor:pointer;background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;transition:transform .15s,all .18s}
+button.action:active{transform:scale(.97)}
+button.action:disabled{opacity:.4}
+button.action.primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#03222a;border:0}
+button.action.recording{background:var(--danger);color:#fff;border-color:var(--danger)}
+.vis{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.vis div{flex:1;min-width:70px;background:rgba(17,31,49,.65);border:1px solid rgba(148,163,184,.12);border-radius:13px;padding:8px 10px}
+.vis small{display:block;color:var(--muted);font-size:10px;letter-spacing:.9px;text-transform:uppercase}
+.vis b{font-size:13.5px}
+#msg{min-height:19px;text-align:center;color:var(--muted);font-size:12.5px;margin-top:9px}
+body.fs header,body.fs .vis,body.fs #msg{display:none}
+body.fs main{padding:0;max-width:none}
+body.fs #viewWrap{border-radius:0;border:0}
+body.fs .panel{position:fixed;left:0;right:0;bottom:0;z-index:10;background:linear-gradient(transparent,rgba(7,13,24,.88));padding:30px 14px calc(10px + env(safe-area-inset-bottom))}
+body.fs .presets{display:none}
+#exitFs{display:none;position:fixed;top:14px;right:14px;z-index:20;background:rgba(7,13,24,.7);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(148,163,184,.3);border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
 body.fs #exitFs{display:block}
+@media(min-width:900px){
+ main{flex-direction:row;gap:18px;padding-bottom:18px}
+ #viewWrap{flex:1}
+ .panel{width:330px;flex:none;background:var(--bg2);border:1px solid rgba(148,163,184,.14);border-radius:22px;padding:20px;align-self:stretch;overflow:auto}
+ .btnRow{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.scan{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <h1><img src="icon.svg" alt="" width="26" height="26" style="vertical-align:-6px;border-radius:6px"> ClearFog</h1>
-  <span><button id="fsBtn" aria-label="Full Screen" style="background:#1e293b;color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer;margin-right:8px">⛶ Full Screen</button><button id="installBtn" hidden>Install App</button></span>
+  <div class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 48 48" fill="none"><path d="M4 24c6-9 13-13 20-13s14 4 20 13c-6 9-13 13-20 13S10 33 4 24Z" stroke="#00D5E8" stroke-width="3"/><circle cx="24" cy="24" r="6.5" fill="#00D5E8"/><path d="M14 42h20M19 45h10" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+  <div class="brand"><h1>ClearFog</h1><p>SEE THE ROAD. BEYOND THE FOG.</p></div>
+  <div class="spacer"></div>
+  <button id="fsBtn" class="iconBtn" aria-label="Full Screen"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>Full Screen</button>
+  <button id="installBtn" class="iconBtn" hidden>Install App</button>
 </header>
 <main>
   <div id="viewWrap">
     <canvas id="view"></canvas>
-    <div id="startArt" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px">
-<img src="icon.svg" width="92" height="92" style="border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.35)">
-<div style="font-size:34px;font-weight:800;color:#0b1220">ClearFog</div>
-<div style="color:#334155;font-size:16px;max-width:300px">See clearer through fog and darkness — live camera, photo and video.</div>
-<div style="font-size:44px">🌫️ 🚗 🏍️</div>
-</div>
-<button id="centerStart" style="top:auto;bottom:12%">Start Camera</button>
-    <div id="recBadge">● REC <span id="recTime">0:00</span></div>
-  </div>
-  <div class="controls">
-    <div class="sliderRow">
-      <label for="fog">Fog Clear</label>
-      <input id="fog" type="range" min="0" max="100" value="55">
+    <div id="startArt">
+      <div class="scan"></div>
+      <svg width="76" height="76" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 24c6-9 13-13 20-13s14 4 20 13c-6 9-13 13-20 13S10 33 4 24Z" stroke="#00D5E8" stroke-width="2.4"/><circle cx="24" cy="24" r="6.5" fill="#00D5E8"/><path d="M14 42h20M19 45h10" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div class="big">ClearFog</div>
+      <div class="tag">See Beyond</div>
+      <div class="sub">Advanced road visibility — live camera enhancement for fog and darkness.</div>
+      <button id="centerStart">Start Camera</button>
     </div>
+    <div class="badge" id="liveBadge"><span class="dot"></span>LIVE</div>
+    <div class="badge" id="recBadge"><span class="dot"></span>REC <span id="recTime">0:00</span></div>
+    <div class="badge" id="enhBadge">Enhancing View</div>
+    <div class="badge" id="zoomBadge">1.0×</div>
+  </div>
+  <section class="panel" aria-label="Controls">
+    <div class="presets" role="group" aria-label="Enhancement presets">
+      <button class="preset" data-val="25"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><b>NATURAL</b><span>Light touch</span></button>
+      <button class="preset active" data-val="55"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>BALANCED</b><span>Everyday fog</span></button>
+      <button class="preset" data-val="90"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg><b>STRONG</b><span>Dense fog</span></button>
+    </div>
+    <div class="sliderHead"><label for="fog">Enhancement</label><span id="fogVal">55%</span></div>
+    <input id="fog" type="range" min="0" max="100" value="55" aria-label="Enhancement strength">
+    <div class="sliderLabels"><span>Natural</span><span>Enhanced</span></div>
     <div class="btnRow">
-      <button class="action" id="photoBtn" disabled>📷 Photo</button>
-      <button class="action" id="recordBtn" disabled>● Record</button>
-      <button class="action" id="nightBtn" disabled>🌙 Night</button>
+      <button class="action" id="photoBtn" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo</button>
+      <button class="action" id="recordBtn" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span id="recLabel">Record</span></button>
+      <button class="action" id="nightBtn" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10Z"/></svg><span id="nightLabel">Night</span></button>
+    </div>
+    <div class="vis">
+      <div><small>Fog Level</small><b id="visFog">—</b></div>
+      <div><small>Mode</small><b id="visMode">Balanced</b></div>
+      <div><small>Status</small><b id="visStatus">Standby</b></div>
+      <div><small>Camera</small><b id="visRes">—</b></div>
     </div>
     <div id="msg"></div>
-  </div>
+  </section>
 </main>
 <button id="exitFs">✕ Exit</button>
 <video id="cam" playsinline muted hidden></video>
 <script>
 const $=id=>document.getElementById(id);
 const video=$('cam'),canvas=$('view'),ctx=canvas.getContext('2d');
-let stream=null,raf=null,recorder=null,chunks=[],recStart=0,recTimer=null,locText='',zoom=1,track=null,zoomCaps=null,hwZoom=1,night=false,torchOn=false;
+let stream=null,raf=null,recorder=null,chunks=[],recStart=0,recTimer=null,locText='',zoom=1,track=null,zoomCaps=null,hwZoom=1,night=false,torchOn=false,fogTimer=null;
 function setMsg(t){$('msg').textContent=t||'';}
+function syncSlider(){const v=$('fog').value;$('fog').style.setProperty('--fill',v+'%');$('fogVal').textContent=v+'%';
+ document.querySelectorAll('.preset').forEach(p=>p.classList.toggle('active',+p.dataset.val===+v));
+ $('visMode').textContent=v<40?'Natural':v<75?'Balanced':'Strong';
+ $('enhBadge').classList.toggle('on',!!stream&&+v>0);}
+$('fog').addEventListener('input',syncSlider);syncSlider();
+document.querySelectorAll('.preset').forEach(p=>p.addEventListener('click',()=>{$('fog').value=p.dataset.val;syncSlider();}));
 async function startCamera(){
   try{
+    setMsg('Starting camera…');$('visStatus').textContent='Starting';
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:60}},audio:false});
     track=stream.getVideoTracks()[0];
     try{const caps=track.getCapabilities?track.getCapabilities():{};if(caps.zoom){zoomCaps=caps.zoom;hwZoom=zoomCaps.min||1;}}catch(e){}
-    video.srcObject=stream;
-    await video.play();
+    video.srcObject=stream;await video.play();
     const scale=Math.min(1,1280/(video.videoWidth||1280));canvas.width=Math.round((video.videoWidth||1280)*scale);canvas.height=Math.round((video.videoHeight||720)*scale);
-    $('centerStart').style.display='none';const sa=$('startArt');if(sa)sa.style.display='none';
-    $('photoBtn').disabled=false;
-    $('recordBtn').disabled=false;$('nightBtn').disabled=false;
-    setMsg('Live HD '+(video.videoWidth||'')+'×'+(video.videoHeight||'')+(zoomCaps?' • hardware zoom ready':'')+' — pinch to zoom.');
+    $('startArt').style.display='none';
+    $('photoBtn').disabled=false;$('recordBtn').disabled=false;$('nightBtn').disabled=false;
+    $('liveBadge').classList.add('on');syncSlider();
+    $('visStatus').textContent='Enhancing';$('visRes').textContent=(video.videoWidth||'—')+'×'+(video.videoHeight||'—');
+    setMsg('Live HD — pinch to zoom, double-tap to reset.');
     if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{locText=p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5);},()=>{},{enableHighAccuracy:true,timeout:8000});}
+    fogTimer=setInterval(estimateFog,2000);estimateFog();
     draw();
-  }catch(e){
-    setMsg('Camera could not start. Please allow camera permission and try again.');
-  }
+  }catch(e){$('visStatus').textContent='Standby';setMsg('Camera could not start. Please allow camera permission and try again.');}
+}
+function estimateFog(){ // real estimate from the live frame: bright + low saturation = fog-like
+  if(!stream||!video.videoWidth)return;
+  try{const t=document.createElement('canvas');t.width=t.height=32;const c=t.getContext('2d');c.drawImage(video,0,0,32,32);
+   const d=c.getImageData(0,0,32,32).data;let bright=0,sat=0,n=0;
+   for(let i=0;i<d.length;i+=4){const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);bright+=mx;sat+=mx? (mx-mn)/mx:0;n++;}
+   bright/=n;sat/=n;const score=Math.max(0,Math.min(1,(bright-0.35)*1.1+(0.45-sat)*0.9));
+   $('visFog').textContent=score<0.3?'Low':score<0.6?'Moderate':'High';
+  }catch(e){$('visFog').textContent='—';}
 }
 let lastDraw=0;function draw(t){
   if(!stream)return;
@@ -107,8 +184,7 @@ let lastDraw=0;function draw(t){
   const vw=video.videoWidth||canvas.width,vh=video.videoHeight||canvas.height;
   const dz=zoomCaps?1:zoom;const sw=vw/dz,sh=vh/dz;
   ctx.drawImage(video,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,canvas.width,canvas.height);
-  ctx.filter='none';
-  raf=requestAnimationFrame(draw);
+  ctx.filter='none';raf=requestAnimationFrame(draw);
 }
 async function saveToGallery(blob,name){
   name=name.replace(/\.(jpg|mp4|webm)$/,'-'+Date.now()+ '.$1').replace(' ','');
@@ -118,8 +194,7 @@ async function saveToGallery(blob,name){
     try{await navigator.share({files:[file],title:name});setMsg('Choose Save / Gallery to keep it in your gallery.');return;}
     catch(e){if(e.name==='AbortError'){setMsg('Save cancelled.');return;}}
   }
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   setMsg('Saved to Downloads. Open it and move it to your gallery.');
 }
@@ -131,8 +206,7 @@ $('photoBtn').addEventListener('click',()=>{
   const fs=Math.max(22,Math.round(canvas.width*0.028));
   octx.font='600 '+fs+'px system-ui,sans-serif';
   const tw=octx.measureText(stamp).width;
-  octx.fillStyle='rgba(0,0,0,.55)';
-  octx.fillRect(16,canvas.height-fs-34,tw+28,fs+20);
+  octx.fillStyle='rgba(0,0,0,.55)';octx.fillRect(16,canvas.height-fs-34,tw+28,fs+20);
   octx.fillStyle='#fff';octx.fillText(stamp,30,canvas.height-24);
   out.toBlob(b=>{if(b)saveToGallery(b,'clearfog-photo.jpg');},'image/jpeg',0.97);
 });
@@ -140,85 +214,48 @@ $('recordBtn').addEventListener('click',()=>{
   if(recorder&&recorder.state==='recording'){recorder.stop();return;}
   const mime=['video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
   if(!mime){setMsg('Video recording is not supported on this phone.');return;}
-  chunks=[];
-  recorder=new MediaRecorder(canvas.captureStream(30),{mimeType:mime,videoBitsPerSecond:20000000});
+  chunks=[];recorder=new MediaRecorder(canvas.captureStream(30),{mimeType:mime,videoBitsPerSecond:20000000});
   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-  recorder.onstop=()=>{
-    clearInterval(recTimer);
-    $('recBadge').classList.remove('on');
-    $('recordBtn').textContent='● Record';
-    $('recordBtn').classList.remove('recording');
-    saveToGallery(new Blob(chunks,{type:mime}),'clearfog-video.'+(mime.includes('mp4')?'mp4':'webm'));
-  };
-  recorder.start();
-  recStart=Date.now();
-  $('recBadge').classList.add('on');
-  $('recordBtn').textContent='■ Stop';
-  $('recordBtn').classList.add('recording');
-  recTimer=setInterval(()=>{
-    const sec=Math.floor((Date.now()-recStart)/1000);
-    $('recTime').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
-  },500);
+  recorder.onstop=()=>{clearInterval(recTimer);$('recBadge').classList.remove('on');$('recLabel').textContent='Record';$('recordBtn').classList.remove('recording');
+    saveToGallery(new Blob(chunks,{type:mime}),'clearfog-video.'+(mime.includes('mp4')?'mp4':'webm'));};
+  recorder.start();recStart=Date.now();
+  $('recBadge').classList.add('on');$('recLabel').textContent='Stop';$('recordBtn').classList.add('recording');
+  recTimer=setInterval(()=>{const sec=Math.floor((Date.now()-recStart)/1000);
+    $('recTime').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');},500);
 });
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false;});
-$('installBtn').addEventListener('click',async()=>{
-  if(!installPrompt)return;
-  installPrompt.prompt();
-  await installPrompt.userChoice;
-  installPrompt=null;$('installBtn').hidden=true;
-});
+$('installBtn').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true;});
 window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;setMsg('App installed.');});
-function setFs(on){
-  document.body.classList.toggle('fs',on);
-  if(on){const el=document.documentElement;const r=el.requestFullscreen||el.webkitRequestFullscreen;if(r)r.call(el).catch&&r.call(el).catch(()=>{});}
-  else if(document.fullscreenElement){document.exitFullscreen();}
-}
+function setFs(on){document.body.classList.toggle('fs',on);
+  if(on){const el=document.documentElement;const r=el.requestFullscreen||el.webkitRequestFullscreen;if(r){const p=r.call(el);if(p&&p.catch)p.catch(()=>{});}}
+  else if(document.fullscreenElement){document.exitFullscreen();}}
 $('fsBtn').addEventListener('click',()=>setFs(true));
 $('exitFs').addEventListener('click',()=>setFs(false));
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('fs');});
 async function setZoom(z){
   const maxZ=zoomCaps?Math.min(10,zoomCaps.max||10):6;
   zoom=Math.min(maxZ,Math.max(1,z));
-  if(zoomCaps&&track){
-    hwZoom=Math.min(zoomCaps.max,Math.max(zoomCaps.min||1,zoom));
-    try{await track.applyConstraints({advanced:[{zoom:hwZoom}]});}catch(e){}
-  }
-  setMsg('Zoom '+zoom.toFixed(1)+'×'+(zoomCaps?' (hardware)':''));
+  if(zoomCaps&&track){hwZoom=Math.min(zoomCaps.max,Math.max(zoomCaps.min||1,zoom));
+    try{await track.applyConstraints({advanced:[{zoom:hwZoom}]});}catch(e){}}
+  $('zoomBadge').textContent=zoom.toFixed(1)+'×';$('zoomBadge').classList.toggle('on',zoom>1.05);
 }
 $('nightBtn').addEventListener('click',async()=>{
-  night=!night;
-  $('nightBtn').textContent=night?'☀️ Day':'🌙 Night';
-  $('nightBtn').classList.toggle('primary',night);
-  if(track){
-    try{const caps=track.getCapabilities?track.getCapabilities():{};
-      const adv={};
+  night=!night;$('nightLabel').textContent=night?'Day':'Night';$('nightBtn').classList.toggle('primary',night);
+  if(track){try{const caps=track.getCapabilities?track.getCapabilities():{};const adv={};
       if(caps.torch)adv.torch=night;
       if(caps.exposureCompensation)adv.exposureCompensation=night?caps.exposureCompensation.max:0;
       if(Object.keys(adv).length)await track.applyConstraints({advanced:[adv]});
-      torchOn=!!adv.torch;
-    }catch(e){}
-  }
+      torchOn=!!adv.torch;}catch(e){}}
   setMsg(night?('Night mode on'+(torchOn?' + torch':'')+' — brightness boosted.'):'Night mode off.');
 });
-// Pinch to zoom — only the camera view, never the page
-let pinchDist=0;
-const viewWrap=document.getElementById('viewWrap');
-viewWrap.addEventListener('touchmove',e=>{
-  if(e.touches.length===2){
-    e.preventDefault();
-    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-    if(pinchDist>0){setZoom(zoom*d/pinchDist);}
-    pinchDist=d;
-  }
-},{passive:false});
+let pinchDist=0;const viewWrap=$('viewWrap');
+viewWrap.addEventListener('touchmove',e=>{if(e.touches.length===2){e.preventDefault();
+  const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  if(pinchDist>0)setZoom(zoom*d/pinchDist);pinchDist=d;}},{passive:false});
 viewWrap.addEventListener('touchend',()=>{pinchDist=0;});
 let lastTap=0;
-viewWrap.addEventListener('touchend',e=>{
-  const now=Date.now();
-  if(now-lastTap<300){setZoom(1);setMsg('Zoom reset.');}
-  lastTap=now;
-});
+viewWrap.addEventListener('touchend',()=>{const now=Date.now();if(now-lastTap<300){setZoom(1);setMsg('Zoom reset.');}lastTap=now;});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
