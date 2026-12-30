@@ -75,13 +75,12 @@ let stream=null,raf=null,recorder=null,chunks=[],recStart=0,recTimer=null,locTex
 function setMsg(t){$('msg').textContent=t||'';}
 async function startCamera(){
   try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160},frameRate:{ideal:30,max:60}},audio:false});
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:60}},audio:false});
     track=stream.getVideoTracks()[0];
     try{const caps=track.getCapabilities?track.getCapabilities():{};if(caps.zoom){zoomCaps=caps.zoom;hwZoom=zoomCaps.min||1;}}catch(e){}
     video.srcObject=stream;
     await video.play();
-    canvas.width=video.videoWidth||1280;
-    canvas.height=video.videoHeight||720;
+    const scale=Math.min(1,1280/(video.videoWidth||1280));canvas.width=Math.round((video.videoWidth||1280)*scale);canvas.height=Math.round((video.videoHeight||720)*scale);
     $('centerStart').style.display='none';
     $('photoBtn').disabled=false;
     $('recordBtn').disabled=false;$('nightBtn').disabled=false;
@@ -92,8 +91,9 @@ async function startCamera(){
     setMsg('Camera could not start. Please allow camera permission and try again.');
   }
 }
-function draw(){
+let lastDraw=0;function draw(t){
   if(!stream)return;
+  if(t&&t-lastDraw<33){raf=requestAnimationFrame(draw);return;}lastDraw=t||0;
   const s=+$('fog').value/100;
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   const zSharp=Math.min(0.35,(zoom-1)*0.08);

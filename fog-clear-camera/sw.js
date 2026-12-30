@@ -1,4 +1,4 @@
-const CACHE = 'fog-clear-camera-v6';
+const CACHE = 'fog-clear-camera-v7';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
