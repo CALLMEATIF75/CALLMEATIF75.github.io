@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
 <meta name="description" content="ClearFog — a simple camera that makes foggy views clearer.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,7 +16,7 @@ h1{font-size:19px;margin:0;font-weight:700}
 #installBtn{background:#ffb020;color:#1a1200;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer}
 main{flex:1;display:flex;flex-direction:column;padding:0 12px;min-height:0}
 #viewWrap{position:relative;flex:1;background:#000;border-radius:18px;overflow:hidden;min-height:300px}
-canvas#view{width:100%;height:100%;display:block;object-fit:cover}
+canvas#view{width:100%;height:100%;display:block;object-fit:cover;touch-action:none}
 #centerStart{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;background:#ffb020;color:#1a1200;border:0;border-radius:999px;padding:16px 34px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.45)}
 #recBadge{position:absolute;top:12px;right:12px;background:rgba(120,0,0,.85);padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;display:none}
 #recBadge.on{display:block}
@@ -59,7 +59,7 @@ button.action.recording{background:#dc2626;color:#fff}
 <script>
 const $=id=>document.getElementById(id);
 const video=$('cam'),canvas=$('view'),ctx=canvas.getContext('2d');
-let stream=null,raf=null,recorder=null,chunks=[],recStart=0,recTimer=null,locText='';
+let stream=null,raf=null,recorder=null,chunks=[],recStart=0,recTimer=null,locText='',zoom=1;
 function setMsg(t){$('msg').textContent=t||'';}
 async function startCamera(){
   try{
@@ -82,7 +82,9 @@ function draw(){
   if(!stream)return;
   const s=+$('fog').value/100;
   ctx.filter=`contrast(${1+s*0.55}) saturate(${1+s*0.45}) brightness(${1-s*0.06})`;
-  ctx.drawImage(video,0,0,canvas.width,canvas.height);
+  const vw=video.videoWidth||canvas.width,vh=video.videoHeight||canvas.height;
+  const sw=vw/zoom,sh=vh/zoom;
+  ctx.drawImage(video,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,canvas.width,canvas.height);
   ctx.filter='none';
   raf=requestAnimationFrame(draw);
 }
@@ -147,6 +149,25 @@ $('fsBtn').addEventListener('click',()=>{
   if(document.fullscreenElement){document.exitFullscreen();}
   else{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
 });
+// Pinch to zoom — only the camera view, never the page
+let pinchDist=0;
+const viewWrap=document.getElementById('viewWrap');
+viewWrap.addEventListener('touchmove',e=>{
+  if(e.touches.length===2){
+    e.preventDefault();
+    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    if(pinchDist>0){zoom=Math.min(4,Math.max(1,zoom*d/pinchDist));}
+    pinchDist=d;
+  }
+},{passive:false});
+viewWrap.addEventListener('touchend',()=>{pinchDist=0;});
+let lastTap=0;
+viewWrap.addEventListener('touchend',e=>{
+  const now=Date.now();
+  if(now-lastTap<300){zoom=1;setMsg('Zoom reset.');}
+  lastTap=now;
+});
+document.addEventListener('gesturestart',e=>e.preventDefault());
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
 </body>
